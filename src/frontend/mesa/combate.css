@@ -1,0 +1,129 @@
+.board[data-combat] .mini {
+  transition: none;
+  transform: none;
+}
+.mini[data-fighter='attacker'] {
+  z-index: 9;
+  box-shadow: 0 0 0 3px #ff8677;
+}
+.mini[data-fighter='defender'] {
+  z-index: 8;
+  box-shadow: 0 0 0 3px #74c1ea;
+}
+.board[data-combat] .slots .mini:not([data-fighter]) {
+  opacity: 0.7;
+}
+.board[data-stage='score'][data-combat='win'] [data-fighter='defender'],
+.board[data-stage='score'][data-combat='loss'] [data-fighter='attacker'] {
+  visibility: hidden;
+}
+.combat-info {
+  background: #fff0af;
+  border-color: var(--tinta);
+}
+.board[data-combat='cancel'] .combat-info {
+  background: #ffdde5;
+}
+.comparison,
+.comparison b,
+.points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 clamp(19px, 3vw, 24px)/1 var(--round);
+  gap: 0.24em;
+}
+.comparison b,
+.points {
+  border: 2px solid var(--tinta);
+  border-radius: 99px;
+  background: #ffb6af;
+  padding: 0.18em 0.4em;
+  box-shadow: 0 2px 0 var(--tinta);
+}
+.comparison b:last-child,
+.points.shield {
+  background: #b8e2fb;
+}
+.comparison img,
+.points img {
+  width: 0.87em;
+}
+.hidden-jam.jam-reveal {
+  background: #ffd8e6;
+  border: 2px solid var(--tinta);
+  animation: reveal-jam 350ms ease-out both;
+}
+.jam-reveal img {
+  width: 100cqw;
+}
+@keyframes reveal-jam {
+  0% {
+    transform: rotateY(90deg);
+  }
+  65% {
+    transform: rotateY(0) scale(1.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.battle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  overflow: clip;
+  pointer-events: none;
+}
+.battle-layer > *,
+.burst > * {
+  position: absolute;
+  translate: -50% -50%;
+  opacity: 0;
+}
+.battle-layer .burst {
+  opacity: 1;
+}
+.burst i {
+  width: clamp(55px, var(--cw), 100px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 6px solid var(--white);
+  background: #ffed996b;
+}
+.burst svg {
+  width: clamp(18px, calc(var(--cw) * 0.3), 35px);
+  height: auto;
+  fill: var(--gold);
+}
+.burst svg:nth-of-type(even) {
+  width: clamp(12px, calc(var(--cw) * 0.22), 23px);
+  fill: var(--white);
+}
+.burst svg:nth-of-type(5) {
+  fill: var(--berry);
+}
+.block-badge {
+  width: clamp(48px, var(--cw) * 0.78, 90px);
+  height: auto;
+  fill: var(--berry);
+  filter: drop-shadow(0 3px 0 var(--white));
+}
+.points {
+  font-size: clamp(19px, var(--cw) * 0.26, 28px);
+  white-space: nowrap;
+  box-shadow:
+    0 2px 0 var(--tinta),
+    0 1px 0 4px var(--white);
+}
+.points.prize {
+  background: var(--mint);
+}
+@media (max-width: 400px), (max-height: 560px) {
+  .comparison,
+  .comparison b {
+    font-size: 17px;
+    gap: 3px;
+  }
+}

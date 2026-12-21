@@ -7,12 +7,14 @@ export function Mini({
   active = false,
   selected = false,
   enter = false,
+  fighter,
 }: {
   card: Card | Fruit
   onClick: () => void
   active?: boolean
   selected?: boolean
   enter?: boolean
+  fighter?: 'attacker' | 'defender'
 }) {
   const c = catalog[card.kind],
     v = 'atk' in card ? card : c
@@ -26,6 +28,7 @@ export function Mini({
         (enter ? ' pop' : '')
       }
       data-id={card.id}
+      data-fighter={fighter}
       aria-label={c.name + (isFruit(card.kind) ? ', ataque ' + v.atk + ', defesa ' + v.def : '')}
       onClick={onClick}
     >
@@ -34,7 +37,7 @@ export function Mini({
         <img
           draggable="false"
           className="fig"
-          src={art(card.kind, enter ? 'entrar' : '', card.id)}
+          src={art(card.kind, fighter === 'attacker' ? 'golpe' : enter ? 'entrar' : '', card.id)}
           alt=""
         />
         {isFruit(card.kind) ? (

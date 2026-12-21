@@ -1,11 +1,15 @@
 import { Bot, Layers3, ShieldQuestion, Sprout, ShoppingBasket } from 'lucide-react'
 import { modes, team, type Board, type Fruit, type Snapshot } from '../../shared/jogo'
+import { art } from '../cartas/Carta'
+import { catalog } from '../../shared/cartas'
+import type { Battle } from './sequencia'
 import { Mini } from '../cartas/Mini'
 
 type Props = {
   room: Snapshot
   b: Board
   i: number
+  battle?: Battle
   choice?: number
   entered?: number
   highlight: (id: number) => boolean
@@ -14,13 +18,26 @@ type Props = {
   onJam: () => void
 }
 
-export function Campo({ room, b, i, choice, entered, highlight, tap, onScore, onJam }: Props) {
+export function Campo({
+  room,
+  b,
+  i,
+  battle,
+  choice,
+  entered,
+  highlight,
+  tap,
+  onScore,
+  onJam,
+}: Props) {
   const me = room.seat,
     p = b.players[i],
     m = room.members[i],
     ally = team(room.mode, me) === team(room.mode, i)
+  const jam = battle?.defender === i ? battle.e.trap : undefined
   return (
     <section
+      inert={!!battle}
       className={'side ' + (i === me ? 'own' : 'rival') + (i === b.active ? ' current' : '')}
       aria-label={'Campo de ' + m.name}
     >
@@ -30,7 +47,7 @@ export function Campo({ room, b, i, choice, entered, highlight, tap, onScore, on
           <strong>{i === me ? 'Você' : m.name}</strong>
           {ally && i !== me && <small>Dupla</small>}
         </div>
-        <button className="basket" onClick={onScore} aria-label={'Placar de ' + m.name}>
+        <button className="basket" data-seat={i} onClick={onScore} aria-label={'Placar de ' + m.name}>
           <ShoppingBasket />
           {b.score[team(b.mode, i)]}/{modes[b.mode].goal}
         </button>
@@ -49,6 +66,13 @@ export function Campo({ room, b, i, choice, entered, highlight, tap, onScore, on
               active={highlight(f.id)}
               selected={choice === f.id}
               enter={entered === f.id}
+              fighter={
+                battle?.e.source.id === f.id
+                  ? 'attacker'
+                  : battle?.e.target.id === f.id
+                    ? 'defender'
+                    : undefined
+              }
               onClick={() => tap(f)}
             />
           ) : (
@@ -57,15 +81,21 @@ export function Campo({ room, b, i, choice, entered, highlight, tap, onScore, on
             </span>
           )
         })}
-        <button
-          className={'hidden-jam ' + (p.trap ? 'prepared' : '')}
-          aria-label={p.trap ? 'Geleia preparada' : 'Lugar da geleia'}
-          disabled={!p.trap}
-          onClick={onJam}
-        >
-          <ShieldQuestion />
-          <span>{p.trap ? '?' : 'Geleia'}</span>
-        </button>
+        {jam !== undefined ? (
+          <span className="hidden-jam jam-reveal">
+            <img src={art(jam)} alt={catalog[jam].name} />
+          </span>
+        ) : (
+          <button
+            className={'hidden-jam ' + (p.trap ? 'prepared' : '')}
+            aria-label={p.trap ? 'Geleia preparada' : 'Lugar da geleia'}
+            disabled={!p.trap}
+            onClick={onJam}
+          >
+            <ShieldQuestion />
+            <span>{p.trap ? '?' : 'Geleia'}</span>
+          </button>
+        )}
       </div>
     </section>
   )

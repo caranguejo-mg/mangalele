@@ -13,7 +13,8 @@ import { Carta } from '../cartas/Carta'
 import { Mini } from '../cartas/Mini'
 import { Modal } from '../ui/dialog'
 import { Button } from '../ui/button'
-import { Combate, useEffects } from './Combate'
+import { Combate, CombatLayer } from './Combate'
+import { useEffects } from './useEffects'
 import { Ausentes } from './Ausentes'
 import { Cestas, Result } from './Placar'
 import { Campo } from './Campo'
@@ -28,15 +29,15 @@ function actionLabel(move: CardMove, kind: number) {
 const names = { place: 'Coloque uma fruta', use: 'Use um apoio', attack: 'Escolha quem ataca' }
 const phaseNames = { place: 'Fruta', use: 'Apoio', attack: 'Ataque' }
 
-export function Mesa({ room, b, send, exit }: TableProps) {
-  const me = room.seat,
-    myTurn = b.active === me && !b.winners
+export function Mesa({ room, b: incoming, send, exit }: TableProps) {
+  const me = room.seat
+  const { board: b, event: effect, battle, stage } = useEffects(incoming, me)
+  const myTurn = !battle && b.active === me && !b.winners
   const [inspectedId, setInspectedId] = useState<number>()
   const [choice, choose] = useState<number>()
   const [confirm, setConfirm] = useState<CardMove>()
   const [back, setBack] = useState(false)
   const [score, setScore] = useState(false)
-  const effect = useEffects(b, me)
   const handRef = useRef<HTMLDivElement>(null)
   const players = b.players
   const self = players[me]
@@ -62,7 +63,7 @@ export function Mesa({ room, b, send, exit }: TableProps) {
       const el = handRef.current.querySelector<HTMLElement>('.playable')
       if (el) handRef.current.scrollLeft = Math.max(0, el.offsetLeft - 16)
     }
-  }, [b.turn, b.phase])
+  }, [b.turn, b.phase, battle])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !inspect && !confirm) choose(undefined)
@@ -92,6 +93,7 @@ export function Mesa({ room, b, send, exit }: TableProps) {
         room={room}
         b={b}
         i={i}
+        battle={battle}
         choice={choice}
         entered={effect?.type === 'place' ? effect.id : undefined}
         highlight={highlight}
@@ -115,6 +117,8 @@ export function Mesa({ room, b, send, exit }: TableProps) {
       className={'board seats-' + players.length}
       data-turn={myTurn ? 'me' : 'other'}
       data-phase={b.phase}
+      data-combat={battle?.e.result}
+      data-stage={stage}
     >
       <div className="table-line">
         <span>Rodada {Math.ceil(b.turn / players.length)}</span>
@@ -132,31 +136,35 @@ export function Mesa({ room, b, send, exit }: TableProps) {
       </div>
       {!b.winners && <Ausentes room={room} send={send} />}
       <div className="opponents">{other.map(field)}</div>
-      <div className={'decision ' + (myTurn ? 'your-turn' : '')}>
-        <div>
-          <h2 aria-live="polite">{hint}</h2>
-          <p>
-            {picking && selectedKind !== undefined
-              ? catalog[selectedKind].name
-              : last?.text || 'Complete a cesta com ' + modes[b.mode].goal + ' capturas.'}
-          </p>
+      {battle ? (
+        <Combate battle={battle} stage={stage} />
+      ) : (
+        <div className={'decision ' + (myTurn ? 'your-turn' : '')}>
+          <div>
+            <h2 aria-live="polite">{hint}</h2>
+            <p>
+              {picking && selectedKind !== undefined
+                ? catalog[selectedKind].name
+                : last?.text || 'Complete a cesta com ' + modes[b.mode].goal + ' capturas.'}
+            </p>
+          </div>
+          {myTurn &&
+            (picking ? (
+              <Button size="sm" variant="secondary" onClick={clear}>
+                <X />
+                Cancelar
+              </Button>
+            ) : (
+              <Button size="sm" variant="secondary" onClick={() => play({ type: 'skip' })}>
+                <FastForward />
+                {b.phase === 'attack' ? 'Passar' : 'Pular'}
+              </Button>
+            ))}
+          {!myTurn && <span className="waiting">•••</span>}
         </div>
-        {myTurn &&
-          (picking ? (
-            <Button size="sm" variant="secondary" onClick={clear}>
-              <X />
-              Cancelar
-            </Button>
-          ) : (
-            <Button size="sm" variant="secondary" onClick={() => play({ type: 'skip' })}>
-              <FastForward />
-              {b.phase === 'attack' ? 'Passar' : 'Pular'}
-            </Button>
-          ))}
-        {!myTurn && <span className="waiting">•••</span>}
-      </div>
+      )}
       {field(me)}
-      <div className="hand-zone">
+      <div className="hand-zone" inert={!!battle}>
         <div className="hand-head">
           <b>
             Sua mão <span>· {self.cards}</span>
@@ -232,8 +240,8 @@ export function Mesa({ room, b, send, exit }: TableProps) {
           <Cestas b={b} room={room} />
         </Modal>
       )}
-      {effect?.type === 'attack' && <Combate key={b.seq} e={effect} />}
-      {b.winners && effect?.type !== 'attack' && <Result b={b} room={room} send={send} exit={exit} />}
+      {battle && <CombatLayer battle={battle} />}
+      {b.winners && <Result b={b} room={room} send={send} exit={exit} />}
     </main>
   )
 }

@@ -4,6 +4,7 @@
 @import '@fontsource/lilita-one/latin.css';
 @import './cartas/carta.css';
 @import './mesa/mesa.css';
+@import './mesa/combate.css';
 
 :root {
   color-scheme: light;

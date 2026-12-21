@@ -30,8 +30,7 @@
 .count,
 .basket,
 .steps,
-.versus,
-.hit {
+.versus {
   display: flex;
   align-items: center;
 }
@@ -252,48 +251,6 @@
   font: 400 27px var(--round);
   color: var(--tinta);
   --cw: min(29vw, 128px);
-}
-.impact {
-  position: fixed;
-  z-index: 12;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-  width: min(94vw, 440px);
-  text-align: center;
-  border-radius: 22px;
-  background: var(--white);
-  padding: 10px 14px 20px;
-  border: 3px solid var(--tinta);
-  animation: splash 2.1s both;
-}
-.impact strong {
-  font: 400 28px var(--round);
-  color: var(--tinta);
-}
-.impact p {
-  font-size: 15px;
-}
-.hit {
-  justify-content: space-around;
-}
-.hit b {
-  font: 400 25px var(--round);
-  color: var(--tinta);
-}
-.hit img {
-  width: 39%;
-}
-@keyframes splash {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  8%,
-  88% {
-    opacity: 1;
-  }
 }
 @media (min-width: 801px) and (max-height: 890px) {
   .board {
@@ -696,25 +653,5 @@
   .modal.bare .close {
     top: -7px;
     right: -25px;
-  }
-}
-
-.reveal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-weight: 700;
-  color: #ac2953;
-}
-.reveal img {
-  width: 53px;
-}
-@media (max-height: 500px) {
-  .hit img {
-    max-width: 26svh;
-  }
-  .reveal img {
-    max-width: 10svh;
   }
 }

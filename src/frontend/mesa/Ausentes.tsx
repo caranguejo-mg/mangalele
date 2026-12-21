@@ -17,7 +17,6 @@ export function Ausentes({ room, send }: Pick<TableProps, 'room' | 'send'>) {
     }, 1000)
     return () => clearInterval(timer)
   }, [waiting, room.serverTime])
-  if (!missing.length) return null
   return (
     <aside className="offline" aria-label="Jogadores desconectados">
       {missing.map(({ member, seat }) => {

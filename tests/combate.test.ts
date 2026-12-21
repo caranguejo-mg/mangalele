@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { fitMove } from '../src/frontend/mesa/limites'
 import { fight, startMatch, view } from '../src/backend/partida/motor'
 import { battleBoard, planBattle } from '../src/frontend/mesa/sequencia'
 import { modes, type Mode } from '../src/shared/jogo'
@@ -95,4 +96,39 @@ test('Voo para o jogador certo e placar por equipe, inclusive entre dois rivais'
       assert(battle.end < 2300 && battle.landing < battle.end)
     }
   }
+})
+
+test('Os atributos na tela e a cesta coincidem com o motor em 672 combinações', () => {
+  for (const spikes of [false, true])
+    for (const jam of [undefined, 18, 19, 20])
+      for (let atk = 1; atk <= 6; atk++)
+        for (let def = 0; def <= 6; def++) {
+          const { before, battle, after } = combat(atk, def, { spikes, jam })
+          const guard = battleBoard(battle, 'guard')
+          const impact = battleBoard(battle, 'impact')
+          const score = battleBoard(battle, 'score')
+          assert.deepEqual(guard.score, before.score)
+          assert.deepEqual(impact.score, before.score)
+          assert.deepEqual(score.score, after.score)
+          for (const frame of [guard, impact, score]) assert.deepEqual(frame.legal, [])
+          assert.equal(guard.players[0].field[0].atk - impact.players[0].field[0].atk, battle.atkLoss)
+          assert.equal(guard.players[1].field[0].def - impact.players[1].field[0].def, battle.defLoss)
+          assert(battle.atkLoss >= 0 && battle.defLoss >= 0)
+          assert.deepEqual(
+            score.players.map((p) => p.field.filter((c) => c.id !== battle.captured)),
+            after.players.map((p) => p.field),
+          )
+        }
+})
+
+test('O recuo em paisagem e o tremor junto à margem cabem na tela', () => {
+  const view = { left: 0, top: 0, right: 568, bottom: 320 }
+  const attacker = { x: 109, y: 272.5, width: 50, height: 69 }
+  const defender = { x: 23, y: 102.5, width: 36, height: 49 }
+  // Inclui o aumento, a inclinação e o contorno durante o recuo.
+  const windup = fitMove(attacker, view, -6, 11, -6, 1.09)
+  assert(windup.y < 11 && windup.y > 0)
+  const impact = fitMove(defender, view, -8, 0, 6, 0.95)
+  assert(impact.x > -8)
+  assert.deepEqual(fitMove(attacker, view, 90, -110, 5, 1.05), { x: 90, y: -110 })
 })

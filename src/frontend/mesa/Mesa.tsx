@@ -59,6 +59,10 @@ export function Mesa({ room, b: incoming, send, exit }: TableProps) {
   }
   useEffect(() => {
     clear()
+    if (battle) {
+      setBack(false)
+      setScore(false)
+    }
     if (myTurn && handRef.current) {
       const el = handRef.current.querySelector<HTMLElement>('.playable')
       if (el) handRef.current.scrollLeft = Math.max(0, el.offsetLeft - 16)

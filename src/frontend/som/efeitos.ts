@@ -45,10 +45,10 @@ export function sound(cue: Cue) {
     osc.start(at)
     osc.stop(at + len + 0.01)
   }
-  function melody(list: number[], gap = 0.08, len = 0.25, time = 0) {
+  function melody(list: number[], gap = 0.08, len = 0.25) {
     list.forEach((n, i) => {
-      note(n, i * gap + time, len, 'triangle', n, 0.12)
-      note(n * 2, i * gap + time, len * 0.67, 'sine', n * 2, 0.025)
+      note(n, i * gap, len, 'triangle', n, 0.12)
+      note(n * 2, i * gap, len * 0.67, 'sine', n * 2, 0.025)
     })
   }
   switch (cue) {
@@ -58,7 +58,7 @@ export function sound(cue: Cue) {
       note(115, 0.23, 0.18, 'sawtooth', 35, 0.07)
       break
     case 'capture':
-      melody([554, 740, 1109], 0.067, 0.32, 0.29)
+      melody([554, 740, 1109], 0.067, 0.32)
       break
     case 'trap':
       melody([880, 660, 493, 440], 0.057, 0.17)

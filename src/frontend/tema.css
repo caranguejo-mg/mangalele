@@ -543,6 +543,9 @@ button svg {
   flex-direction: column;
   max-width: 100%;
 }
+.offline:empty {
+  display: none;
+}
 .offline > div {
   display: flex;
   align-items: center;

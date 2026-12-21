@@ -1,3 +1,4 @@
+import { clamp, fitMove } from './limites'
 import type { Battle } from './sequencia'
 
 function center(el: Element, origin: DOMRect) {
@@ -22,7 +23,7 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
   const basket =
     winner === undefined ? null : board?.querySelector<HTMLElement>(`.basket[data-seat="${winner}"]`)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  if (!source || !target || !source.animate || reduced.matches) return
+  if (!board || !source || !target || !source.animate) return
 
   const animations: Animation[] = []
   function tween(
@@ -38,7 +39,8 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
   function points(name: string, x: number, y: number, delay: number, duration: number) {
     const el = layer.querySelector<HTMLElement>(`[data-fx="${name}"]`)
     if (!el) return
-    anchor(el, x, Math.max(45, y))
+    const margin = el.offsetWidth * 0.57 + 6
+    anchor(el, clamp(x, margin, layer.clientWidth - margin), Math.max(45, y))
     tween(
       el,
       [
@@ -106,6 +108,21 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
     const origin = layer.getBoundingClientRect()
     const a = center(attacker, origin)
     const b = center(defender, origin)
+    if (!a.width || !b.width) return
+    const view = {
+      left: -origin.left,
+      top: -origin.top,
+      right: Math.min(origin.right, document.documentElement.clientWidth) - origin.left,
+      bottom: Math.min(origin.bottom, window.innerHeight) - origin.top,
+    }
+    const move =
+      (card: typeof a) =>
+      (x: number, y: number, angle: number, scale = 1) => {
+        const offset = fitMove(card, view, x, y, angle, scale)
+        return pose(offset.x, offset.y, angle, scale)
+      }
+    const charge = move(a)
+    const recoil = move(b)
     const goal = basket && center(basket.querySelector('svg') ?? basket, origin)
     const dx = b.x - a.x,
       dy = b.y - a.y
@@ -123,18 +140,18 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
       attacker,
       [
         pose(),
-        { ...pose(-ux * 6, -uy * 6, -tilt * 3, 1.05), offset: (hit - 310) / duration },
+        { ...charge(-ux * 6, -uy * 6, -tilt * 3, 1.05), offset: (hit - 310) / duration },
         {
-          ...pose(-ux * 12, -uy * 12, -tilt * 6, 1.09),
+          ...charge(-ux * 12, -uy * 12, -tilt * 6, 1.09),
           offset: (hit - 190) / duration,
           easing: 'ease-in',
         },
         {
-          ...pose(dx * travel, dy * travel, tilt * 5, 1.05),
+          ...charge(dx * travel, dy * travel, tilt * 5, 1.05),
           offset: hit / duration,
           easing: 'ease-out',
         },
-        { ...pose(-ux * 5, -uy * 5, -tilt * 3), offset: (hit + 240) / duration },
+        { ...charge(-ux * 5, -uy * 5, -tilt * 3), offset: (hit + 240) / duration },
         pose(),
       ],
       0,
@@ -149,11 +166,11 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
         defender,
         [
           pose(),
-          pose(ux * 8, uy * 8, 6, 0.95),
-          pose(-5, 0, -5),
-          pose(4, 0, 3),
-          pose(-3, 0, -2),
-          pose(2, 0, 1),
+          recoil(ux * 8, uy * 8, 6, 0.95),
+          recoil(-5, 0, -5),
+          recoil(4, 0, 3),
+          recoil(-3, 0, -2),
+          recoil(2, 0, 1),
           pose(),
         ],
         hit,
@@ -181,6 +198,7 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
     const [loser, from] = e.result === 'win' ? [defender, b] : [attacker, a]
     const x = goal.x - from.x,
       y = goal.y - from.y
+    const fly = move(from)
     const arc = Math.min(80, from.y * 0.35, size * 0.8)
     const bend = x > 0 ? -1 : 1
     const launch = hit + 410
@@ -188,10 +206,10 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
       loser,
       [
         pose(),
-        { ...pose(x * 0.08, y * 0.08 - arc * 0.46, bend * 10, 1.06), offset: 0.19 },
-        { ...pose(x * 0.44 + bend * arc * 0.46, y * 0.44 - arc, bend * 23, 0.72), offset: 0.53 },
+        { ...fly(x * 0.08, y * 0.08 - arc * 0.46, bend * 10, 1.06), offset: 0.19 },
+        { ...fly(x * 0.44 + bend * arc * 0.46, y * 0.44 - arc, bend * 23, 0.72), offset: 0.53 },
         {
-          ...pose(x * 0.84 + bend * arc * 0.25, y * 0.84 - arc * 0.45, bend * 8, 0.36),
+          ...fly(x * 0.84 + bend * arc * 0.25, y * 0.84 - arc * 0.45, bend * 8, 0.36),
           opacity: 1,
           offset: 0.84,
         },
@@ -206,22 +224,33 @@ export function animateBattle(layer: HTMLElement, battle: Battle) {
   }
 
   const start = performance.now()
-  play(source, target)
   function clear() {
     animations.splice(0).forEach((animation) => animation.cancel())
   }
-  // Ao girar o celular, retome o movimento com as novas posições.
+  // Avisos de desconexão, fontes e rotação do celular podem mover o campo.
+  // Recalcular a partir das cartas em repouso evita somar o movimento anterior.
   const resize = () => {
     clear()
+    if (reduced.matches) return
     play(source, target)
     const elapsed = performance.now() - start
     animations.forEach((animation) => {
       animation.currentTime = elapsed
     })
   }
-  window.addEventListener('resize', resize)
+  // A primeira notificação também inicia a animação, antes da pintura.
+  const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize)
+  if (observer) {
+    for (const child of board.children) observer.observe(child)
+  } else {
+    resize()
+    window.addEventListener('resize', resize)
+  }
+  reduced.addEventListener?.('change', resize)
   return () => {
+    observer?.disconnect()
     window.removeEventListener('resize', resize)
+    reduced.removeEventListener?.('change', resize)
     clear()
   }
 }

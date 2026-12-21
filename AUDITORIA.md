@@ -36,6 +36,23 @@ Antes das correções, falharam testes de remoção atrasada, troca repetida, re
 
 A mediana do duelo permaneceu em 22 turnos. Com três participantes, passou de 24 para 23. Com quatro e em duplas, permaneceu em 21. As [estimativas de duração](README.md#partidas-e-duração) usam 45 segundos por turno e um minuto de preparação. A duração real depende dos jogadores.
 
-## Limites e publicação
+## Limites da revisão inicial
 
 Os testes usaram salas locais descartáveis. Não houve publicação, teste em domínio público, ensaio de carga nem partida em celular físico usando uma rede diferente. As verificações de tela usaram dimensões simuladas no navegador. Depois de publicar, recarregue as abas antigas para atualizar o formato dos comandos da sala. A validação final em produção deve incluir a troca entre Wi-Fi e dados móveis durante uma partida.
+
+## Revisão das animações de combate
+
+A revisão reproduziu falhas de apresentação com mensagens geradas pelo motor da partida. O servidor já calculava corretamente as capturas e o desgaste.
+
+| Situação reproduzida | Correção verificada |
+| --- | --- |
+| O aviso de desconexão deslocou a cesta 62 px durante um duelo em 390 × 844. | A animação recalcula as posições sem reiniciar o relógio. O desvio medido da cesta caiu para 0 px no mesmo cenário. |
+| O segundo ataque chegou 410 ms após o primeiro e interrompeu a captura. Uma fruta colocada durante o voo também podia perder o efeito de entrada. | A mesa conclui o primeiro combate, preserva o seguinte e apresenta a entrada pendente. O som da captura começa quando o ponto entra. |
+| Uma reconexão trouxe dois ataques em uma mensagem. A interface tentou representar o segundo usando o campo anterior ao primeiro. | Ao faltar a posição intermediária, a mesa mostra o último estado confirmado. O mesmo vale para histórico incompleto, aba oculta ou mais de um ataque na fila. |
+| O aviso de geleia continuava aberto após o bloqueio. | A explicação da geleia e o painel de cestas fecham ao começar um combate. |
+| A opção de movimento reduzido entrava em vigor apenas no ataque seguinte. | A mudança interrompe os movimentos em curso e mantém o destaque e a atualização dos atributos. |
+| O recuo podia cortar a carta na borda inferior em 568 × 320. | Os limites consideram o tamanho, a inclinação, a escala e o contorno. Os indicadores de pontos também respeitam as margens laterais. |
+
+A suíte passou em 39 testes. Os [testes de combate](tests/combate.test.ts) comparam os valores da animação com o resultado do motor em 672 combinações. Os [testes de reprodução](tests/reproducao.test.ts) cobrem mensagens repetidas, ataques consecutivos, chegada de cartas e reconexão.
+
+A verificação local do componente da mesa usou 50 cenários em dez dimensões simuladas no navegador, de 320 × 568 e 568 × 320 até 1366 × 768. Na última rodada, os controles foram liberados ao final de todos os combates e nenhuma animação de carta ficou pendente. As medições por quadro cobriram as cartas em combate, os pontos, as cestas e o painel do resultado. A rotação e a abertura do aviso de geleia foram verificadas separadamente. Não houve teste em aparelho físico.

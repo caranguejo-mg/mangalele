@@ -6,6 +6,7 @@ function invite(request: Request, code: string) {
   const url = new URL(request.url)
   if (
     !process.env.VERCEL &&
+    !process.env.MGL_REQUIRE_STORE &&
     !process.env.MGL_REQUIRE_REDIS &&
     ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
   ) {

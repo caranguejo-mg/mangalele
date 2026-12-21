@@ -1,3 +1,4 @@
+import { postgresRooms } from './postgres.ts'
 import { Redis } from 'ioredis'
 import { RoomGone, Unavailable } from '../erros.ts'
 import { randomUUID } from 'node:crypto'
@@ -7,12 +8,14 @@ const ttl = 2 * 60 * 60
 const ns = 'mangalele:v1:' + (process.env.VERCEL_ENV || 'local') + ':'
 const channel = ns + 'mudancas'
 const url = process.env.REDIS_URL || process.env.KV_URL
+const pgUrl = !url && process.env.MGL_DATABASE_URL_UNPOOLED
 
 // O estado das salas é serializável. O Redis não armazena WebSockets nem temporizadores.
 type Bus = {
   id: string
   cache: Map<string, { json: string; until: number }>
   listeners: Set<(code: string, room?: Room) => void>
+  postgres?: ReturnType<typeof postgresRooms>
   redis?: Redis
   sub?: Redis
   ready?: Promise<void>
@@ -20,10 +23,18 @@ type Bus = {
 const shared = globalThis as typeof globalThis & { mglBus?: Bus }
 const bus: Bus = (shared.mglBus ??= { id: randomUUID(), cache: new Map(), listeners: new Set() })
 
+function database() {
+  if (pgUrl) return (bus.postgres ??= postgresRooms(pgUrl, ttl))
+}
+
 function redis() {
   if (!url) {
-    if (process.env.VERCEL || process.env.MGL_REQUIRE_REDIS === '1')
-      throw new Unavailable('Conecte o Redis ao projeto e configure REDIS_URL na Vercel.')
+    if (
+      process.env.VERCEL ||
+      process.env.MGL_REQUIRE_STORE === '1' ||
+      process.env.MGL_REQUIRE_REDIS === '1'
+    )
+      throw new Unavailable('Configure o armazenamento das salas na Vercel.')
     return
   }
   if (!/^rediss?:\/\//.test(url))
@@ -60,6 +71,20 @@ function notify(code: string, room?: Room) {
 
 // Só a instância que recebe WebSockets precisa de uma conexão de assinatura.
 export async function listen() {
+  const pg = database()
+  if (pg) {
+    bus.ready ??= access(() =>
+      pg.listen((message) => {
+        if (!message.startsWith(ns)) return
+        const [sender, code] = message.slice(ns.length).split('/')
+        if (sender !== bus.id && /^[A-Z2-9]{5}$/.test(code)) notify(code)
+      }),
+    ).catch((e) => {
+      bus.ready = undefined
+      throw e
+    })
+    return bus.ready
+  }
   const client = redis()
   if (!client) return
   if (!bus.ready) {
@@ -92,8 +117,13 @@ function cached(code: string) {
   return item.json
 }
 export async function read(code: string): Promise<Room | null> {
-  const client = redis()
-  const raw = client ? await access(() => client.get(ns + code)) : cached(code)
+  const pg = database()
+  const client = pg ? undefined : redis()
+  const raw = pg
+    ? await access(() => pg.read(ns + code))
+    : client
+      ? await access(() => client.get(ns + code))
+      : cached(code)
   return raw ? (JSON.parse(raw) as Room) : null
 }
 
@@ -107,10 +137,14 @@ const commitScript = `
  if ARGV[4]~='' then redis.call('PUBLISH',ARGV[4],ARGV[5]) end
  return 1`
 async function commit(room: Room, previous: string | null, announce: boolean) {
-  const client = redis()
+  const pg = database()
+  const client = pg ? undefined : redis()
   const code = room.code
   const json = room.members.some((m) => !m.bot) ? JSON.stringify(room) : ''
-  if (client) {
+  if (pg) {
+    const message = announce ? ns + bus.id + '/' + code : ''
+    if (!(await access(() => pg.commit(ns + code, previous, json, message)))) return false
+  } else if (client) {
     const done = await access(() =>
       client.eval(
         commitScript,

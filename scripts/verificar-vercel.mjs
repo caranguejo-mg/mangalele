@@ -14,7 +14,8 @@ if (process.argv[2] === 'worker') {
   )
   server.listen(0, '127.0.0.1', () => process.send(server.address().port))
 } else {
-  if (!process.env.REDIS_URL) throw Error('Defina REDIS_URL para uma instância de testes.')
+  if (!process.env.REDIS_URL && !process.env.MGL_DATABASE_URL_UNPOOLED)
+    throw Error('Defina REDIS_URL ou MGL_DATABASE_URL_UNPOOLED para os testes.')
   const env = 'teste-' + randomUUID()
   const workers = []
   const connections = []
@@ -26,6 +27,7 @@ if (process.argv[2] === 'worker') {
         VERCEL_ENV: env,
         REDIS_URL: configured ? process.env.REDIS_URL : '',
         KV_URL: '',
+        MGL_DATABASE_URL_UNPOOLED: configured ? process.env.MGL_DATABASE_URL_UNPOOLED : '',
       },
     })
     workers.push(proc)
@@ -88,7 +90,7 @@ if (process.argv[2] === 'worker') {
     await until(() => second.room.version > version && second.room.version === restored.room.version)
     assert.deepEqual(restored.room.board.score, second.room.board.score)
     console.log(
-      'Build Vercel · ausência de Redis detectada, última vaga exclusiva, retomada em nova instância e sincronização OK.',
+      'Build Vercel · ausência de armazenamento detectada, última vaga exclusiva, retomada em nova instância e sincronização OK.',
     )
     restored.ws.send(JSON.stringify({ action: 'exit' }))
     await until(() => second.room.members.some((p) => p.bot))

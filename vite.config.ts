@@ -8,7 +8,7 @@ import { bindSocket } from './src/backend/salas/socket.ts'
 
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  ssr: { noExternal: true, external: ['ws','ioredis'] },
+  ssr: { noExternal: true, external: ['ws', 'ioredis', 'postgres'] },
   plugins: [
     tailwind(),
     tanstackStart(),

@@ -23,7 +23,7 @@ const bundled = await build({
   bundle: true,
   write: false,
   banner: {
-    js: `import {createRequire as makeRequire} from 'node:module';const require=makeRequire(import.meta.url);process.env.MGL_REQUIRE_REDIS='1';`,
+    js: `import {createRequire as makeRequire} from 'node:module';const require=makeRequire(import.meta.url);process.env.MGL_REQUIRE_STORE='1';`,
   },
   external: ['bufferutil', 'utf-8-validate'],
 })

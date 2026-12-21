@@ -1,0 +1,241 @@
+.Fruta {
+  --color: #ffe476;
+  --wash: #fff4bf;
+}
+.Suco {
+  --color: #bce88f;
+  --wash: #eff9cf;
+}
+.Geleia {
+  --color: #ffabbe;
+  --wash: #ffe0e6;
+}
+.Doce {
+  --color: #d6c1f3;
+  --wash: #f3eaff;
+}
+.full-card {
+  width: 100%;
+  container-type: inline-size;
+  text-align: center;
+}
+.carta {
+  aspect-ratio: 400/584;
+  display: grid;
+  grid-template-rows: 19% 45% 24% 12%;
+  overflow: hidden;
+  color: var(--tinta);
+  border: 1.05cqw solid;
+  border-radius: 7cqw;
+  background: var(--wash);
+}
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.9cqw;
+}
+.tipo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  border-radius: 20cqw;
+  padding: 1.1cqw 3.2cqw;
+  font: 700 3.5cqw/1 var(--fonte);
+  background: var(--color);
+}
+.tipo svg {
+  width: 4cqw;
+  height: 4cqw;
+  stroke-width: 2.3;
+}
+.cardname {
+  font: 400 9.6cqw/1.12 var(--round);
+  white-space: nowrap;
+}
+.janela {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.arte {
+  position: absolute;
+  width: 73%;
+  top: -1.8cqw;
+  pointer-events: none;
+}
+.descricao {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1cqw;
+  padding: 2cqw 5cqw;
+  background: var(--white);
+  border-top: 0.65cqw solid;
+}
+.cardtitle {
+  font: 400 6.3cqw/1.1 var(--round);
+}
+.cardcopy {
+  font-size: 4.5cqw;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+.support-band,
+.atributos {
+  display: flex;
+  justify-content: center;
+  border-top: 0.7cqw solid;
+  align-items: center;
+}
+.support-band {
+  background: var(--color);
+  font: 400 5.7cqw/1 var(--round);
+}
+.atributos > div {
+  flex: 1;
+  display: flex;
+  height: 100%;
+  gap: 1.4cqw;
+  justify-content: center;
+  align-items: center;
+  font-size: 4.7cqw;
+  font-weight: 700;
+}
+.atributos img {
+  width: 8.3cqw;
+}
+.atributos strong {
+  font: 400 9cqw/1 var(--round);
+  padding-left: 1.5cqw;
+}
+.ataque,
+.mini-values span {
+  background: #ffb6af;
+}
+.defesa,
+.mini-values span + span {
+  background: #b8e2fb;
+  border-left: 0.7cqw solid var(--tinta);
+}
+.collection {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 17px 11px;
+  margin-top: 20px;
+  text-align: center;
+}
+.collection small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.mini,
+.empty,
+.hidden-jam {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: var(--cw, 100%);
+  aspect-ratio: 1/1.38;
+  border-radius: calc(var(--cw, 120px) * 0.135);
+  container-type: inline-size;
+}
+.mini {
+  background: var(--wash);
+  color: var(--tinta);
+  transition:
+    transform 0.15s,
+    outline-color 0.15s;
+}
+.mini-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  border: clamp(1.5px, 2.35cqw, 3px) solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mini .fig {
+  position: absolute;
+  top: 15%;
+  width: 101%;
+  max-width: none;
+}
+.mini-name,
+.mini-values,
+.mini-type {
+  font: 400 15cqw/1 var(--round);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mini-name {
+  height: 21%;
+  padding-top: 2.4cqw;
+  letter-spacing: -0.01em;
+}
+.mini-type,
+.mini-values {
+  margin-top: auto;
+  height: 20.5%;
+  border-top: max(1px, 1.45cqw) solid;
+}
+.mini-type {
+  background: var(--color);
+  font: 700 14cqw/1 var(--fonte);
+}
+.mini-values span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  height: 100%;
+  flex: 1;
+  font-size: 20cqw;
+}
+.mini-values span + span {
+  border-left-width: max(1px, 1.45cqw);
+}
+.mini-values img {
+  width: 17cqw;
+}
+.mini.playable {
+  outline: 3px solid var(--active);
+  outline-offset: 1px;
+}
+.mini.picked {
+  outline: 3px solid #cc4e40;
+  outline-offset: 1px;
+  transform: translateY(-3px);
+}
+.mini:focus-visible {
+  outline: 3px solid #206fb3;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .mini:hover {
+    transform: translateY(-3px);
+    z-index: 2;
+  }
+}
+@media (max-width: 720px) {
+  .collection {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px 10px;
+  }
+  .mini-values span {
+    font-size: 23cqw;
+  }
+}

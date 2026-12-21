@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O trio do Mangalelê</title>
+    <style>
+      :root { font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #58251a; background: #fcf9f4 }
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center }
+      main { width: min(98%, 1100px); text-align: center; padding: 32px 0 }
+      h1 { font-size: clamp(34px, 5vw, 60px); margin: 0 0 4vh; letter-spacing: -.05em; font-weight: 900 }
+      section { display: flex; justify-content: center; align-items: flex-end }
+      figure { flex: 1; min-width: 0; margin: 0 }
+      img { width: 100%; display: block; aspect-ratio: 1 }
+      figcaption { font-weight: 700; font-size: clamp(.85rem, 2.1vw, 1.45rem); line-height: 1.25; text-wrap: balance }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 7vh 10px 0 }
+      button { font: inherit; font-weight: 700; border: 2.5px solid; color: inherit; background: transparent; border-radius: 40px; padding: 10px 18px; min-height: 48px; cursor: pointer }
+      button:first-child { background: #ffdf58 }
+      button:nth-child(2) { background: #ffbac7 }
+      button:hover { transform: translateY(-2px) }
+      button:focus-visible { outline: 3px solid #246cb6; outline-offset: 3px }
+      p { display: none }
+      @media (max-width: 620px) {
+        section { flex-wrap: wrap; justify-content: center; row-gap: 14px }
+        figure { flex: 0 0 48% }
+        figure:first-child { flex-basis: 100% }
+        figure:first-child img { width: min(56%, 238px); margin: auto }
+        nav { margin-top: 4vh; font-size: .875rem }
+        h1 { margin-bottom: 1vh }
+      }
+      @media (prefers-reduced-motion: reduce) { nav { display: none } p { display: block } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Mangalelê</h1>
+      <section aria-label="Personagens">
+        <figure><img src="../../../public/cartas/6.svg#vivo" alt="Abacaxi sentado com luvas vermelhas" /><figcaption>Abacaxi</figcaption></figure>
+        <figure><img src="../../../public/cartas/12.svg#vivo" alt="Copo com uma rodela de limão e canudo rosa" /><figcaption>Suco de Limão</figcaption></figure>
+        <figure><img src="../../../public/cartas/18.svg#vivo" alt="Pote com tampa de tecido rosa e rótulo de morango" /><figcaption>Geleia de Morango</figcaption></figure>
+      </section>
+      <nav aria-label="Animações">
+        <button id="entrar">Soquinhos do trio</button>
+        <button id="golpe">Soquinhos do Abacaxi</button>
+        <button id="pausa" aria-pressed="false">Pausar</button>
+      </nav>
+      <p>O dispositivo está configurado para reduzir movimentos.</p>
+    </main>
+    <script>
+      const imgs = [...document.images]
+      const base = imgs.map(img => img.getAttribute('src').split('#')[0])
+      const pause = document.querySelector('#pausa')
+      let seq = 0, timer, stopped = false
+      function show(motion) {
+        clearTimeout(timer)
+        ++seq
+        imgs.forEach((img,i) => {
+          const effect = motion === 'golpe' && i !== 0 ? '' : motion
+          const run = effect === 'entrar' || effect === 'golpe' ? '?m=' + seq : ''
+          img.src = base[i] + run + (effect ? '#' + effect : '')
+        })
+        stopped = !motion
+        pause.textContent = stopped ? 'Animar' : 'Pausar'
+        pause.setAttribute('aria-pressed', String(stopped))
+        if (motion === 'entrar' || motion === 'golpe') {
+          timer = setTimeout(() => show('vivo'), motion === 'entrar' ? 1600 : 2200)
+        }
+      }
+      document.querySelector('#entrar').onclick = () => show('entrar')
+      document.querySelector('#golpe').onclick = () => show('golpe')
+      pause.onclick = () => show(stopped ? 'vivo' : '')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Melancia">
+  <title>Melancia</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#5c2414" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#69c867" d="M209 53 Q225 53 234 72 L382 275 Q397 306 370 335 Q313 392 211 392 Q111 392 45 333 Q20 306 39 272 L185 70 Q194 53 209 53Z"/>
+      <path fill="#fff7c4" d="M209 57 Q222 57 230 72 L369 265 Q361 344 210 355 Q63 345 50 265 L190 70 Q197 57 209 57Z" stroke="none"/>
+      <path fill="#ff6d73" d="M209 57 Q222 57 230 72 L359 248 Q334 320 210 327 Q89 318 61 249 L190 70 Q197 57 209 57Z" stroke="none"/>
+      <ellipse cx="210" cy="119" rx="6" ry="10" transform="rotate(0 210 119)" fill="#75302a" stroke="none"/>
+      <ellipse cx="175" cy="167" rx="6" ry="10" transform="rotate(18 175 167)" fill="#75302a" stroke="none"/>
+      <ellipse cx="245" cy="167" rx="6" ry="10" transform="rotate(-18 245 167)" fill="#75302a" stroke="none"/>
+      <ellipse cx="128" cy="209" rx="6" ry="10" transform="rotate(24 128 209)" fill="#75302a" stroke="none"/>
+      <ellipse cx="292" cy="209" rx="6" ry="10" transform="rotate(-24 292 209)" fill="#75302a" stroke="none"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="135" cy="250" rx="20" ry="16" fill="#ffb3af"/>
+        <ellipse cx="285" cy="250" rx="20" ry="16" fill="#ffb3af"/>
+        <ellipse class="olho" cx="172" cy="232" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="248" cy="232" rx="9.1" ry="9.5"/>
+        <path d="M196 241 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(137 301) scale(0.94 0.94)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-20deg) scaleX(2.123)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(45px,-32px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(283 301) scale(-0.94 0.94)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-20deg) scaleX(2.123)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(45px,-32px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="162" cy="371" rx="24" ry="29" transform="rotate(-33 162 371)" fill="#80d970" stroke-width="7.5"/>
+      <ellipse class="pe" cx="258" cy="371" rx="24" ry="29" transform="rotate(33 258 371)" fill="#80d970" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+tipo,nome,ataque,defesa,efeito
+Fruta,Manga,4,3,Sem habilidade adicional.
+Fruta,Coco,2,5,Sem habilidade adicional.
+Fruta,Melancia,3,4,Sem habilidade adicional.
+Fruta,Pitaya,5,2,Sem habilidade adicional.
+Fruta,Banana,3,3,Compre uma carta ao entrar.
+Fruta,Uva,4,2,Compre uma carta ao entrar.
+Fruta,Abacaxi,3,3,"Ao ser capturado, tire mais 2 pontos do atributo que venceu o combate."
+Fruta,Jaca,2,4,"Ao ser capturada, tire mais 2 pontos do atributo que venceu o combate."
+Fruta,Caju,4,2,"Entre com +1 de ataque e +1 de defesa se estiver atrás de algum rival na cesta."
+Fruta,Goiaba,3,3,"Entre com +1 de ataque e +1 de defesa se estiver atrás de algum rival na cesta."
+Fruta,Acerola,3,3,"Se entrar no seu campo vazio, ganhe +1 de ataque e +1 de defesa."
+Fruta,Morango,4,2,"Se entrar no seu campo vazio, ganhe +1 de ataque e +1 de defesa."
+Suco,Limão,,,Tire 2 de defesa de uma fruta adversária.
+Suco,Maracujá,,,Tire 2 de ataque de uma fruta adversária.
+Suco,Uva,,,Compre duas cartas.
+Doce,Bananada,,,Dê 2 de ataque a uma fruta sua.
+Doce,Cocada,,,Dê 2 de defesa a uma fruta sua.
+Doce,Goiabada,,,Dê 1 de ataque e 1 de defesa a uma fruta sua.
+Geleia,Morango,,,Cancele o ataque. Não há desgaste nem captura.
+Geleia,Amora,,,Dê 2 de defesa à fruta atacada antes da comparação.
+Geleia,Jabuticaba,,,Tire 2 de ataque da fruta atacante antes da comparação.

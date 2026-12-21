@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Cocada">
+  <title>Cocada</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#562114" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fff9e3" d="M63 248 Q49 209 89 177 Q87 132 137 130 Q156 87 201 109 Q240 82 268 116 Q318 105 323 162 Q366 178 349 213 Q383 230 368 273 Q398 326 330 359 H77 Q26 341 47 289 Q31 257 63 248Z"/>
+      <path fill="#ffbc82" d="M41 296 Q210 327 379 296 L346 369 Q341 389 302 389 H118 Q89 389 78 370Z"/>
+      <path fill="none" d="M76 323 L88 345 M345 325 L335 346 M119 337 L124 359 M299 337 L297 358"/>
+      <path fill="#fff9e3" d="M157 155 L168 165 M201 134 L218 137 M243 162 L259 153 M107 191 L117 185" stroke="#eabc7b" stroke-width="9"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="135" cy="235" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse cx="285" cy="235" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse class="olho" cx="172" cy="217" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="248" cy="217" rx="9.1" ry="9.5"/>
+        <path d="M196 226 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(137 274) scale(0.9 0.9)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-12deg) scaleX(2.092)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(47px,-20px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(283 274) scale(-0.9 0.9)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-12deg) scaleX(2.092)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(47px,-20px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="162" cy="371" rx="24" ry="29" transform="rotate(-33 162 371)" fill="#fff4d8" stroke-width="7.5"/>
+      <ellipse class="pe" cx="258" cy="371" rx="24" ry="29" transform="rotate(33 258 371)" fill="#fff4d8" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

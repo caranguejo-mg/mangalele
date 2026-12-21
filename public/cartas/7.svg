@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Jaca">
+  <title>Jaca</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#5c2414" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#af6b33" d="M194 127 Q203 87 177 64 Q176 50 196 48 Q228 79 216 130Z"/>
+      <path fill="#79c850" d="M210 132 Q195 41 306 57 Q297 133 210 132Z"/>      <path fill="none" d="M214 128 L258 89"/>
+      <path fill="#bbd845" d="M206 104 Q254 92 284 117 Q329 110 343 165 Q381 179 370 233 Q399 276 371 311 Q376 353 336 362 Q327 396 273 387 H147 Q106 396 87 365 Q43 357 46 315 Q14 288 48 241 Q28 198 72 169 Q88 117 134 126 Q152 101 206 104Z"/>
+      <path fill="#82b239" d="M109 169 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M158 145 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M204 162 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M252 141 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M293 173 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M84 218 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M312 217 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <path fill="#82b239" d="M198 329 q15 -40 30 0 q-15 10 -30 0Z" stroke="none"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="135" cy="245" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse cx="285" cy="245" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse class="olho" cx="172" cy="227" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="248" cy="227" rx="9.1" ry="9.5"/>
+        <path d="M196 236 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(137 302) scale(1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-22deg) scaleX(2.092)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(42px,-36px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(283 302) scale(-1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-22deg) scaleX(2.092)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(42px,-36px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="162" cy="371" rx="24" ry="29" transform="rotate(-33 162 371)" fill="#d7ed6a" stroke-width="7.5"/>
+      <ellipse class="pe" cx="258" cy="371" rx="24" ry="29" transform="rotate(33 258 371)" fill="#d7ed6a" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

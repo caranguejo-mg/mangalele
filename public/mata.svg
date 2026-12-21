@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="a" x2=".15" y2="1">
+ <stop stop-color="#158080"/><stop offset=".45" stop-color="#175074"/><stop offset="1" stop-color="#221745"/>
+ </linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#168b85"/><stop offset=".51" stop-color="#124664"/><stop offset="1" stop-color="#151237"/></linearGradient>
+ <linearGradient id="c" x2=".3" y2="1"><stop stop-color="#6343b2"/><stop offset="1" stop-color="#151136"/></linearGradient>
+ <g id="palm">
+ <path d="M-40 232Q69 -35 462 -10Q340 1 257 85L266 52Q208 75 160 177L163 124Q112 164 88 285L78 222Q29 273 2 425L-27 402Z"/>
+ <path d="M-21 277Q70 21 435 -9Q86 9 -21 216" fill="#070c30" opacity=".48"/>
+ <path d="M7 223Q36 149 136 86Q48 148 7 223M151 75Q236 30 304 21Q229 40 151 75" fill="#63fcad" opacity=".38"/>
+ </g>
+ <g id="leaf">
+  <path d="M0 0C-52-60-80-119-67-180L-34-159L-61-201Q-52-252-21-289Q56-225 53-160L35-150L56-151Q66-116 55-87L29-75L53-78Q47-35 0 0"/>
+  <path d="M0 0Q24-166-21-289Q56-225 53-160L35-150L56-151Q66-116 55-87L29-75L53-78Q47-35 0 0" opacity=".45" fill="#130f38"/>
+  <path d="M0 0Q7-143-15-250Q19-105 0 0" fill="#44cfbc" opacity=".3"/>
+ </g>
+ <g id="bush">
+ <g fill="url(#c)"><use href="#leaf" transform="rotate(32) scale(1.45)"/><use href="#leaf" transform="rotate(64) scale(1.25)"/><use href="#leaf" transform="rotate(82) scale(1.5)"/></g>
+ <g fill="url(#a)"><use href="#leaf" transform="rotate(11) scale(1.7)"/><use href="#leaf" transform="rotate(46) scale(1.12)"/><use href="#leaf" transform="rotate(87) scale(1.3)"/></g>
+ <g fill="url(#b)"><use href="#leaf" transform="rotate(21)"/><use href="#leaf" transform="rotate(63) scale(1.06)"/><use href="#leaf" transform="rotate(95) scale(1.8)"/></g>
+ </g>
+ <path id="star" d="M0-17Q1-1 12 0Q1 1 0 17Q-1 1-12 0Q-1-1 0-17" fill="#fff0ab"/>
+ <g id="stars">
+  <use href="#star" transform="translate(370 240) scale(.75)"/><use href="#star" transform="translate(387 212) scale(.33)"/>
+  <use href="#star" transform="translate(490 598) scale(.48)"/><use href="#star" transform="translate(236 476) scale(.53)"/>
+  <use href="#star" transform="translate(452 820) scale(.86)"/><use href="#star" transform="translate(430 838) scale(.31)"/>
+  <circle cx="205" cy="326" r="3" fill="#ffdd77"/><circle cx="409" cy="668" r="3" fill="#ffba59"/>
+  <circle cx="551" cy="96" r="2.5" fill="#ffe5ff"/><circle cx="338" cy="538" r="3.7" fill="#ffc9ff"/>
+ </g>
+ <g id="sides"><use href="#palm" fill="url(#a)" transform="translate(-30 -6) rotate(-2)"/><use href="#palm" fill="#282358" transform="translate(-90 170) rotate(30) scale(.64)"/></g>
+</defs>
+<use href="#sides"/><use href="#sides" transform="translate(1440 -15) scale(-.88 1.15)"/>
+<use href="#bush" transform="translate(36 1021) rotate(1) scale(1.1)"/>
+<use href="#bush" transform="translate(1429 957) scale(-1 1) rotate(6)"/>
+<use href="#stars"/><use href="#stars" transform="translate(1440 32) scale(-1 1)"/>
+</svg>

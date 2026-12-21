@@ -1,0 +1,22 @@
+﻿numero;copias;tipo;nome;ataque;defesa;efeito;usos_no_duelo;capturas_por_entrada;vitoria_por_copia_inicial_pct
+1;2;Fruta;Manga;4;3;Sem habilidade adicional.;507097;0.657;48.6974
+2;2;Fruta;Coco;2;5;Sem habilidade adicional.;479521;0.402;50.8831
+3;2;Fruta;Melancia;3;4;Sem habilidade adicional.;496973;0.547;49.7568
+4;2;Fruta;Pitaya;5;2;Sem habilidade adicional.;507653;0.729;47.124
+5;2;Fruta;Banana;3;3;Compre uma carta ao entrar.;487583;0.501;51.45
+6;2;Fruta;Uva;4;2;Compre uma carta ao entrar.;494528;0.577;50.8039
+7;2;Fruta;Abacaxi;3;3;Ao ser capturado, tire mais 2 pontos do atributo que venceu o combate.;478712;0.491;46.8204
+8;2;Fruta;Jaca;2;4;Ao ser capturada, tire mais 2 pontos do atributo que venceu o combate.;452074;0.364;47.5513
+9;5;Fruta;Caju;4;2;Entre com +1 de ataque e +1 de defesa se estiver atrás de algum rival na cesta.;1244343;0.735;47.4983
+10;5;Fruta;Goiaba;3;3;Entre com +1 de ataque e +1 de defesa se estiver atrás de algum rival na cesta.;1215250;0.641;48.3893
+11;5;Fruta;Acerola;3;3;Se entrar no seu campo vazio, ganhe +1 de ataque e +1 de defesa.;1156880;0.548;48.4268
+12;5;Fruta;Morango;4;2;Se entrar no seu campo vazio, ganhe +1 de ataque e +1 de defesa.;1197576;0.62;47.0396
+13;4;Suco;Limão;;;Tire 2 de defesa de uma fruta adversária.;1000349;;51.9664
+14;4;Suco;Maracujá;;;Tire 2 de ataque de uma fruta adversária.;819709;;45.8806
+15;4;Suco;Uva;;;Compre duas cartas.;925011;;54.3747
+16;4;Doce;Bananada;;;Dê 2 de ataque a uma fruta sua.;971051;;50.2176
+17;4;Doce;Cocada;;;Dê 2 de defesa a uma fruta sua.;893545;;50.6195
+18;4;Doce;Goiabada;;;Dê 1 de ataque e 1 de defesa a uma fruta sua.;958740;;50.1565
+19;4;Geleia;Morango;;;Cancele o ataque. Não há desgaste nem captura.;842170;;52.2264
+20;4;Geleia;Amora;;;Dê 2 de defesa à fruta atacada antes da comparação.;930222;;54.59
+21;4;Geleia;Jabuticaba;;;Tire 2 de ataque da fruta atacante antes da comparação.;931918;;54.2324

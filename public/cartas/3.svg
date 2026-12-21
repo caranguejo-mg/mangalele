@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Pitaya">
+  <title>Pitaya</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#5c2414" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#91d76f" d="M141 157 Q88 141 88 71 L169 112 Q168 47 217 28 Q249 54 246 114 Q288 69 333 76 Q338 130 280 168Z"/>
+      <path fill="#ff70a7" d="M210 87 Q239 130 296 130 Q328 148 346 203 L383 176 Q389 235 362 263 L379 258 Q373 387 277 389 H144 Q39 389 45 261 L64 267 Q32 240 38 173 L74 203 Q90 142 124 135 Q179 131 210 87Z"/>
+      <path fill="#fff9eb" d="M210 151 C325 151 347 283 279 333 Q210 372 142 333 C69 279 104 151 210 151Z" stroke="none"/>
+      <ellipse cx="174" cy="185" rx="4" ry="6" transform="rotate(0 174 185)" fill="#612336" stroke="none"/>
+      <ellipse cx="212" cy="175" rx="4" ry="6" transform="rotate(0 212 175)" fill="#612336" stroke="none"/>
+      <ellipse cx="247" cy="187" rx="4" ry="6" transform="rotate(0 247 187)" fill="#612336" stroke="none"/>
+      <ellipse cx="193" cy="310" rx="4" ry="6" transform="rotate(0 193 310)" fill="#612336" stroke="none"/>
+      <ellipse cx="226" cy="314" rx="4" ry="6" transform="rotate(0 226 314)" fill="#612336" stroke="none"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="135" cy="253" rx="20" ry="16" fill="#ff9dab"/>
+        <ellipse cx="285" cy="253" rx="20" ry="16" fill="#ff9dab"/>
+        <ellipse class="olho" cx="176" cy="235" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="244" cy="235" rx="9.1" ry="9.5"/>
+        <path d="M196 244 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(137 312) scale(0.93 0.93)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-24deg) scaleX(2.198)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(45px,-41px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(283 312) scale(-0.93 0.93)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-24deg) scaleX(2.198)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(45px,-41px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="162" cy="371" rx="24" ry="29" transform="rotate(-33 162 371)" fill="#ff97ba" stroke-width="7.5"/>
+      <ellipse class="pe" cx="258" cy="371" rx="24" ry="29" transform="rotate(33 258 371)" fill="#ff97ba" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

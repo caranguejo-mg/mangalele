@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 300" preserveAspectRatio="none">
+  <defs>
+    <g id="flor">
+      <path d="M0 5 Q3 23 -4 39" fill="none" stroke="#6eae54" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 29Q-20 31 -21 14Q-4 15 0 29M-1 37Q4 17 21 21Q19 33 -1 37" fill="#6eae54"/>
+      <path d="M-9 -11C-12 -33 15 -32 11 -11C30 -16 35 9 15 9C29 28 3 32 0 17C-6 34 -30 24 -15 9C-34 6 -28 -16 -9 -11Z"/>
+      <circle r="7" fill="#ffbe32"/>
+    </g>
+    <path id="grass" d="M-14 -4L-8 3 M0 -10L2 1M12 -6L10 2" stroke="#72b458" stroke-linecap="round" fill="none" stroke-width="5"/>
+  </defs>
+  <path fill="#dbedb6" d="M0 14C201 5 317 167 555 203Q712 243 975 182C1194 108 1294 30 1440 58V300H0Z"/>
+  <path fill="#c5e698" d="M0 121C270 130 414 301 755 259C1040 225 1172 105 1440 168V300H0Z"/>
+  <path fill="#addb83" d="M0 252C254 190 368 185 623 255C978 354 1230 221 1440 112V300H0Z"/>
+  <g fill="#fffdf3">
+    <use xlink:href="#flor" transform="translate(95 126) rotate(-17)"/>
+    <use xlink:href="#flor" transform="translate(145 148) scale(.65) rotate(18)" fill="#ffa3b1"/>
+    <use xlink:href="#flor" transform="translate(315 223) scale(.75) rotate(13)"/>
+    <use xlink:href="#flor" transform="translate(1195 228) rotate(17)" fill="#ff9dad"/>
+    <use xlink:href="#flor" transform="translate(1140 247) scale(.65) rotate(-15)"/>
+    <use xlink:href="#flor" transform="translate(1351 135) scale(.88) rotate(-16)"/>
+    <use xlink:href="#grass" transform="translate(38 232)"/>
+    <use xlink:href="#grass" transform="translate(219 184) scale(.8)"/>
+    <use xlink:href="#grass" transform="translate(463 264)"/>
+    <use xlink:href="#grass" transform="translate(1047 223) scale(.75)"/>
+    <use xlink:href="#grass" transform="translate(1317 241)"/>
+    <use xlink:href="#grass" transform="translate(1415 163) scale(.73)"/>
+  </g>
+</svg>

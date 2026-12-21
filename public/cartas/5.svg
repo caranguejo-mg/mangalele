@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Uva">
+  <title>Uva</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#5c2414" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#79c850" d="M210 132 Q195 41 306 57 Q297 133 210 132Z"/>      <path fill="none" d="M214 128 L258 89"/>
+      <path fill="#af6b33" d="M194 127 Q203 87 177 64 Q176 50 196 48 Q228 79 216 130Z"/>
+      <path fill="#c396f1" d="M204 123 C250 67 348 114 330 186 C398 203 389 290 340 307 Q342 381 268 365 Q212 420 151 365 Q69 381 75 305 C26 283 30 207 85 189 C60 112 167 67 204 123Z"/>
+      <path fill="none" d="M204 123 Q239 156 219 184 M85 189 Q119 177 138 182 M330 186 Q305 171 275 185 M185 333 Q209 349 233 329"/>
+      <ellipse cx="151" cy="132" rx="18" ry="10" transform="rotate(-20 151 132)" fill="#ead2fc" stroke="none"/>
+      <ellipse cx="264" cy="137" rx="11" ry="8" transform="rotate(0 264 137)" fill="#ead2fc" stroke="none"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="135" cy="250" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse cx="285" cy="250" rx="20" ry="16" fill="#ff989c"/>
+        <ellipse class="olho" cx="172" cy="232" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="248" cy="232" rx="9.1" ry="9.5"/>
+        <path d="M196 241 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(137 293) scale(1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-14deg) scaleX(1.994)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(42px,-22px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(283 293) scale(-1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-14deg) scaleX(1.994)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(42px,-22px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="162" cy="371" rx="24" ry="29" transform="rotate(-33 162 371)" fill="#d7aeff" stroke-width="7.5"/>
+      <ellipse class="pe" cx="258" cy="371" rx="24" ry="29" transform="rotate(33 258 371)" fill="#d7aeff" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

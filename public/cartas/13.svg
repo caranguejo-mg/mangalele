@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Suco de Maracujá">
+  <title>Suco de Maracujá</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#562114" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="corpo">
+        <path d="M78 151 C80 130 346 128 342 153 L307 351 Q301 387 260 387 H159 Q119 387 113 351Z" fill="#f9ffdf"/>
+        <path stroke="none" fill="#ffd148" d="M100 201 Q124 209 151 197 C185 181 206 217 249 198 Q281 183 315 198 L300 348 Q295 381 257 382 H165 Q128 381 120 349Z"/>
+        <path stroke="none" fill="#f5aa17" d="M100 201 L112 205 L130 349 Q132 370 161 382 Q127 381 120 349Z"/>
+      </g>
+      <g class="topo">
+        <path d="M238 166 L257 94 Q260 80 276 75 L330 60 C353 52 362 81 342 87 L291 101 Q288 102 287 108 L270 167Z" fill="#78d6a0"/>
+        <path d="M110 191 A70.5 70.5 0 1 1 200 169 L144 166Z" fill="#ffcc38" stroke="none"/>
+        <g stroke="none" transform="translate(143 128)">
+        <circle r="59" fill="#fff4c9"/><circle r="47" fill="#ffac10"/>
+              <ellipse cx="-14" cy="-28" rx="5" ry="8" transform="rotate(30 -14 -28)" fill="#763414" stroke="none"/>
+      <ellipse cx="13" cy="-23" rx="5" ry="8" transform="rotate(30 13 -23)" fill="#763414" stroke="none"/>
+      <ellipse cx="-31" cy="-5" rx="5" ry="8" transform="rotate(30 -31 -5)" fill="#763414" stroke="none"/>
+      <ellipse cx="-5" cy="-3" rx="5" ry="8" transform="rotate(30 -5 -3)" fill="#763414" stroke="none"/>
+      <ellipse cx="26" cy="4" rx="5" ry="8" transform="rotate(30 26 4)" fill="#763414" stroke="none"/>
+      <ellipse cx="-12" cy="24" rx="5" ry="8" transform="rotate(30 -12 24)" fill="#763414" stroke="none"/>
+        </g>
+        <path d="M109 189 A70 70 0 1 1 202 167" fill="none"/>
+      </g>
+      <path d="M111 192 Q132 177 143 165 Q330 176 342 153 L333 201 L319 196 Q281 183 249 198 C206 217 185 181 151 197 Q128 207 111 204Z" fill="#f9ffdf" stroke="none"/>
+      <path d="M143 165 Q329 176 342 153 L333 204" fill="none"/>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="138" cy="263" rx="20" ry="16.5" fill="#ffa4ac"/>
+        <ellipse cx="286" cy="263" rx="20" ry="16.5" fill="#ffa4ac"/>
+        <ellipse class="olho" cx="174" cy="245" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="250" cy="245" rx="9.1" ry="9.5"/>
+        <path d="M198 254 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(155 319) scale(0.93 0.93)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-27deg) scaleX(1.829)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(28px,-38px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(270 319) scale(-0.93 0.93)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-27deg) scaleX(1.849)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(29px,-38px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="172" cy="373" rx="21" ry="25" transform="rotate(-33 172 373)" fill="#ffda48" stroke-width="7.5"/>
+      <ellipse class="pe" cx="251" cy="373" rx="21" ry="25" transform="rotate(33 251 373)" fill="#ffda48" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

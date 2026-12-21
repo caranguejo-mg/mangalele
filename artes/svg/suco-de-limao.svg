@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Suco de Limão" stroke-linecap="round" stroke-linejoin="round">
+<title>Suco de Limão</title>
+<defs>
+<linearGradient id="suco-de-limao-acid" x1="0" y1=".1" x2="1" y2=".05"><stop offset="0%" stop-color="#75d530"/><stop offset="25%" stop-color="#b7f12b"/><stop offset="50%" stop-color="#e3f953"/><stop offset="75%" stop-color="#bcee1a"/><stop offset="100%" stop-color="#6ccc18"/></linearGradient>
+<linearGradient id="suco-de-limao-glass" x1="0" y1=".1" x2="1" y2=".05"><stop offset="0%" stop-color="#63d8dc"/><stop offset="25%" stop-color="#effffe"/><stop offset="50%" stop-color="#9cebf1"/><stop offset="75%" stop-color="#89dee3"/><stop offset="100%" stop-color="#32b6bc"/></linearGradient>
+<linearGradient id="suco-de-limao-lime" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#f0ff65"/><stop offset="50%" stop-color="#cfee29"/><stop offset="100%" stop-color="#88d629"/></linearGradient>
+<linearGradient id="suco-de-limao-leaf" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#a8ea28"/><stop offset="50%" stop-color="#24c243"/><stop offset="100%" stop-color="#129743"/></linearGradient>
+<clipPath id="suco-de-limao-faixas"><path d="M265 138L290 42Q292 34 302 35L381 43Q390 55 379 67L312 62L293 137Z" fill="#fffce9"/></clipPath>
+<clipPath id="suco-de-limao-copo"><path d="M130 137Q258 126 391 146L358 382C356 415 159 408 159 383Z" fill="#fffce9"/></clipPath>
+<radialGradient id="suco-de-limao-mit" cx=".29" cy=".16" r=".91"><stop offset="0%" stop-color="#5dffe6"/><stop offset="33%" stop-color="#18d9cf"/><stop offset="67%" stop-color="#009ab5"/><stop offset="100%" stop-color="#23569b"/></radialGradient>
+<linearGradient id="suco-de-limao-low" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#117daa"/><stop offset="100%" stop-color="#243576"/></linearGradient>
+<linearGradient id="suco-de-limao-strap" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#fffdf4"/><stop offset="50%" stop-color="#eadce5"/><stop offset="100%" stop-color="#b2acc8"/></linearGradient>
+<linearGradient id="suco-de-limao-dark" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#574461"/><stop offset="50%" stop-color="#32223d"/><stop offset="100%" stop-color="#251732"/></linearGradient>
+<linearGradient id="suco-de-limao-shoe" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#ffffef"/><stop offset="50%" stop-color="#f7eedb"/><stop offset="100%" stop-color="#e0b29b"/></linearGradient>
+<linearGradient id="suco-de-limao-mouth" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#631b3b"/><stop offset="100%" stop-color="#300e2a"/></linearGradient>
+<linearGradient id="suco-de-limao-tongue" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="#ff8892"/><stop offset="100%" stop-color="#f33855"/></linearGradient>
+<linearGradient id="suco-de-limao-eye" x1="0" y1="0" x2=".18" y2="1"><stop offset="0" stop-color="#fffef7"/><stop offset=".65" stop-color="#fffef7"/><stop offset="100%" stop-color="#f3ccca"/></linearGradient>
+<linearGradient id="suco-de-limao-pupil" x1="0" y1="0" x2=".18" y2="1"><stop offset="0" stop-color="#281533"/><stop offset=".47" stop-color="#321644"/><stop offset="100%" stop-color="#89475f"/></linearGradient>
+</defs>
+
+<g class="cena">
+<g class="sombra"><ellipse cx="257" cy="469" rx="157" ry="17" fill="#201537" opacity=".18"/><ellipse cx="259" cy="469" rx="116" ry="10" fill="#1f1039" opacity=".12"/></g>
+<g class="detalhes">
+<g class="gotas">
+<path d="M419 63Q420 24 445 20C471 20 464 54 419 63Z" fill="#a6ef32" stroke="#22132e" stroke-width="5.5"/>
+<path d="M438 34Q447 23 450 33" fill="none" stroke="#fffce9" stroke-width="4"/><ellipse cx="446" cy="86" rx="10" ry="10" fill="#8bea4a" stroke="#22132e" stroke-width="5"/><ellipse cx="65" cy="165" rx="8" ry="8" fill="#dcff42" stroke="#22132e" stroke-width="4"/>
+<path d="M92 194Q63 192 42 216C9 209 47 163 92 194Z" fill="#bded23" stroke="#22132e" stroke-width="5"/></g>
+<g transform="translate(56 351) rotate(0) scale(1.4 1.4)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#14c7be"/></g>
+<g transform="translate(437 343) rotate(0) scale(1.16 1.16)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#1adace"/></g>
+<g transform="translate(462 330) rotate(0) scale(0.62 0.62)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#47dcd2"/></g></g>
+<g class="impacto" opacity="0">
+<path d="M401 209L463 127L451 202L502 199L466 233L502 276L453 267L467 335L409 278Z" fill="#ffcb37" stroke="#22132e" stroke-width="5"/>
+<path d="M426 228L453 168L444 221L478 212L449 234L480 258L446 249L452 291Z" fill="#fffce9"/>
+<path d="M316 250L434 237M352 272L444 253" fill="none" stroke="#fffce9" stroke-width="5"/></g>
+<g class="personagem">
+<g class="pe tras">
+<path d="M235 371 Q179 440 138 375" fill="none" stroke="#22132e" stroke-width="27"/>
+<path d="M235 371 Q179 440 138 375" fill="none" stroke="#49344d" stroke-width="11"/>
+<g transform="translate(132 382) rotate(-51) scale(0.96 0.96)">
+<g transform="scale(-1 1)">
+<path d="M-26 -29L12 -33L20 -3Q54 -2 58 15Q65 28 55 35Q35 43 -16 38Q-36 37 -35 27L-34 0Z" fill="url(#suco-de-limao-shoe)" stroke="#22132e" stroke-width="7.2"/>
+<path d="M-29 14L-34 7L-29 -21Q-5 -15 16 -26L22 -7Q44 -4 49 11Q48 26 32 27Q-17 31 -29 23Z" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="4.5"/>
+<path d="M-31 -3Q-20 13 29 13L35 22L-27 21Z" fill="url(#suco-de-limao-low)"/>
+<path d="M19 25Q22 3 42 4Q55 5 56 19Q43 25 19 25Z" fill="url(#suco-de-limao-shoe)" stroke="#22132e" stroke-width="3"/>
+<path d="M-31 23Q3 31 55 22" fill="none" stroke="#22132e" stroke-width="3.7"/>
+<path d="M-15 -5L-7 3L4 -4" fill="none" stroke="#fffce9" stroke-width="5"/>
+<path d="M10 -13L22 -16M14 -6L29 -10" fill="none" stroke="#fffce9" stroke-width="4.6"/>
+<path d="M-28 -35Q-9 -30 12 -37Q17 -37 18 -18Q2 -11 -30 -16Q-35 -32 -28 -35Z" fill="url(#suco-de-limao-strap)" stroke="#22132e" stroke-width="4.5"/>
+<path d="M-30 -26Q-17 -22 12 -29" fill="none" stroke="url(#suco-de-limao-mit)" stroke-width="3"/></g></g></g>
+<g class="pe frente">
+<path d="M281 369 Q324 390 317 430" fill="none" stroke="#22132e" stroke-width="27"/>
+<path d="M281 369 Q324 390 317 430" fill="none" stroke="#49344d" stroke-width="11"/>
+<g transform="translate(320 435) rotate(-8) scale(1 1)">
+<g transform="scale(1 1)">
+<path d="M-26 -29L12 -33L20 -3Q54 -2 58 15Q65 28 55 35Q35 43 -16 38Q-36 37 -35 27L-34 0Z" fill="url(#suco-de-limao-shoe)" stroke="#22132e" stroke-width="7.2"/>
+<path d="M-29 14L-34 7L-29 -21Q-5 -15 16 -26L22 -7Q44 -4 49 11Q48 26 32 27Q-17 31 -29 23Z" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="4.5"/>
+<path d="M-31 -3Q-20 13 29 13L35 22L-27 21Z" fill="url(#suco-de-limao-low)"/>
+<path d="M19 25Q22 3 42 4Q55 5 56 19Q43 25 19 25Z" fill="url(#suco-de-limao-shoe)" stroke="#22132e" stroke-width="3"/>
+<path d="M-31 23Q3 31 55 22" fill="none" stroke="#22132e" stroke-width="3.7"/>
+<path d="M-15 -5L-7 3L4 -4" fill="none" stroke="#fffce9" stroke-width="5"/>
+<path d="M10 -13L22 -16M14 -6L29 -10" fill="none" stroke="#fffce9" stroke-width="4.6"/>
+<path d="M-28 -35Q-9 -30 12 -37Q17 -37 18 -18Q2 -11 -30 -16Q-35 -32 -28 -35Z" fill="url(#suco-de-limao-strap)" stroke="#22132e" stroke-width="4.5"/>
+<path d="M-30 -26Q-17 -22 12 -29" fill="none" stroke="url(#suco-de-limao-mit)" stroke-width="3"/></g></g></g>
+<g class="tronco">
+<g class="braco esquerda">
+<path d="M175 282Q87 367 104 294" fill="none" stroke="#22132e" stroke-width="31"/>
+<path d="M175 282Q87 367 104 294" fill="none" stroke="#4c3550" stroke-width="16"/>
+<path d="M175 282Q87 367 104 294" fill="none" stroke="#77617b" stroke-width="7"/></g>
+<g class="braco direita">
+<path d="M347 286Q441 345 398 242" fill="none" stroke="#22132e" stroke-width="31"/>
+<path d="M347 286Q441 345 398 242" fill="none" stroke="#4c3550" stroke-width="16"/>
+<path d="M347 286Q441 345 398 242" fill="none" stroke="#77617b" stroke-width="7"/></g>
+<g class="corpo">
+<g transform="rotate(7 260 280)">
+<g class="topo">
+<path d="M265 138L290 42Q292 34 302 35L381 43Q390 55 379 67L312 62L293 137Z" fill="#fff4d9" stroke="#22132e" stroke-width="7"/>
+<g clip-path="url(#suco-de-limao-faixas)">
+<path d="M262 120L304 103L306 83L259 104ZM275 87L317 72L323 49L266 68ZM282 54L320 30L299 26L276 33ZM326 69L343 32L360 33L341 68ZM358 70L378 38L388 43L375 73Z" fill="#ff4150"/>
+<path d="M280 138L302 51L383 57" fill="none" stroke="#ae2758" stroke-width="6" opacity=".20"/></g>
+<path d="M265 138L290 42Q292 34 302 35L381 43Q390 55 379 67L312 62L293 137Z" fill="none" stroke="#22132e" stroke-width="6.5"/><ellipse cx="381" cy="55" rx="6.6" ry="12.6" fill="#a3233d" stroke="#22132e" stroke-width="4.4"/>
+<path d="M190 91Q167 25 260 23Q253 82 190 91Z" fill="url(#suco-de-limao-leaf)" stroke="#22132e" stroke-width="7"/>
+<path d="M192 87Q226 42 252 30Q229 72 192 87Z" fill="#22a95a"/>
+<path d="M189 96Q210 55 249 34M202 71L201 55M223 48L231 47" fill="none" stroke="#12523b" stroke-width="3.5"/>
+<g transform="translate(156 117) rotate(8) scale(1 1)"><ellipse cx="0" cy="0" rx="67" ry="67" fill="#67bd2f" stroke="#22132e" stroke-width="7"/><ellipse cx="0" cy="0" rx="58" ry="58" fill="#faffcb"/>
+<g transform="rotate(0)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(45)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(90)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(135)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(180)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(225)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(270)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g>
+<g transform="rotate(315)">
+<path d="M-1 -6L-17 -47Q0 -55 17 -47L3 -6Z" fill="url(#suco-de-limao-lime)"/>
+<path d="M-2 -42Q-9 -29 -2 -17Q2 -30 -2 -42" fill="#fbffbd"/>
+<path d="M7 -32L10 -41" fill="none" stroke="#9ec039" stroke-width="2.6"/></g><ellipse cx="0" cy="0" rx="7" ry="7" fill="#fffce9"/></g></g>
+<path d="M130 137Q258 126 391 146L358 382C356 415 159 408 159 383Z" fill="url(#suco-de-limao-glass)" stroke="#22132e" stroke-width="8.8"/>
+<g clip-path="url(#suco-de-limao-copo)">
+<path d="M132 151L398 147L392 233L147 267Z" fill="#c6fff3"/>
+<path d="M281 134L240 275" fill="none" stroke="#ef8281" stroke-width="25"/>
+<path d="M280 136L240 274" fill="none" stroke="#ffded9" stroke-width="10"/>
+<g opacity=".77">
+<path d="M165 222L160 170Q159 160 171 160L210 165L228 204Z" fill="#f4ffeb" stroke="#75c2b7" stroke-width="5"/>
+<path d="M295 200L312 161L359 172L367 214Z" fill="#cff5ec" stroke="#4ab9b9" stroke-width="4"/></g>
+<path d="M131 210Q167 169 223 183C274 195 329 215 398 161L380 429L145 426Z" fill="url(#suco-de-limao-acid)" stroke="#368744" stroke-width="5"/>
+<path d="M133 153Q144 428 362 334L359 417L120 414Z" fill="#2bb13b" opacity=".35"/>
+<g class="bolhas"><ellipse cx="181" cy="335" rx="7" ry="7" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="200" cy="366" rx="11" ry="11" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="184" cy="310" rx="3" ry="3" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="304" cy="361" rx="4" ry="4" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="326" cy="342" rx="11" ry="11" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="309" cy="324" rx="5" ry="5" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="232" cy="363" rx="4" ry="4" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="341" cy="220" rx="6" ry="6" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="207" cy="200" rx="5" ry="5" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="247" cy="219" rx="4" ry="4" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="165" cy="199" rx="9" ry="9" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="281" cy="379" rx="7" ry="7" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="219" cy="339" rx="5" ry="5" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="221" cy="214" rx="8" ry="8" fill="#a1da0c" stroke="#f9ffae" stroke-width="2.6"/><ellipse cx="343" cy="320" rx="5" ry="5" fill="#fcffac" stroke="#f9ffae" stroke-width="2.6"/></g>
+<path d="M140 209Q170 175 206 183Q320 213 377 176" fill="none" stroke="#f8ffb5" stroke-width="6"/>
+<path d="M149 166L166 168L173 296L158 251ZM346 382L356 181L379 171L356 380Z" fill="#ffffff" opacity=".42"/>
+<path d="M171 355L165 308" fill="none" stroke="#fffce9" stroke-width="7.8"/>
+<path d="M167 293L160 205" fill="none" stroke="#fffce9" stroke-width="7.7"/>
+<path d="M354 310L360 257" fill="none" stroke="#fffce9" stroke-width="6"/>
+<path d="M145 359Q257 396 372 361L371 429H145Z" fill="url(#suco-de-limao-glass)" stroke="#22132e" stroke-width="4"/>
+<path d="M181 379Q218 386 279 387" fill="none" stroke="#fffce9" stroke-width="5"/></g>
+<path d="M130 137Q258 126 391 146L358 382C356 415 159 408 159 383Z" fill="none" stroke="#22132e" stroke-width="8"/>
+<path d="M118 131Q256 108 397 140Q406 157 393 168Q266 145 119 160Q109 141 118 131Z" fill="url(#suco-de-limao-glass)" stroke="#22132e" stroke-width="7"/>
+<path d="M126 138Q263 118 391 146" fill="none" stroke="#fffce9" stroke-width="7"/>
+<path d="M142 164L180 159" fill="none" stroke="#22132e" stroke-width="3"/>
+<g class="rosto"><ellipse cx="195" cy="284" rx="18" ry="9.18" fill="#fd9049" opacity=".73"/>
+<path d="M188 280l-4 7M198 280l-4 7M207 279l-4 7" fill="none" stroke="#9a3650" stroke-width="2.8" opacity=".65"/><ellipse cx="332" cy="288" rx="17" ry="8.67" fill="#fd9049" opacity=".73"/>
+<path d="M325 284l-4 7M335 284l-4 7M344 283l-4 7" fill="none" stroke="#9a3650" stroke-width="2.8" opacity=".65"/>
+<g transform="translate(217 257) rotate(0) scale(0.91 0.93)">
+<g class="olho">
+<path d="M-32 2Q-32 -40 -2 -41Q31 -41 32 0C33 26 16 38 -4 38Q-33 37 -32 2" fill="url(#suco-de-limao-eye)" stroke="#22132e" stroke-width="5.2"/><ellipse cx="4" cy="0" rx="17" ry="28" fill="url(#suco-de-limao-pupil)" stroke="#22132e" stroke-width="2"/><ellipse cx="6" cy="3" rx="11" ry="19" fill="#22132e"/><ellipse cx="-1" cy="-15" rx="6.6" ry="7.7" fill="#fff"/><ellipse cx="11" cy="-5" rx="3.2" ry="3.2" fill="#ffffeb"/><ellipse cx="7" cy="19" rx="5.5" ry="3" fill="#ffa08a"/></g></g>
+<path d="M279 273Q308 203 339 253Q310 237 293 270Z" fill="#22132e" stroke="#22132e" stroke-width="3"/>
+<path d="M296 254L330 264" fill="none" stroke="#22132e" stroke-width="7"/>
+<g transform="translate(214 219) rotate(17) scale(0.86 1)">
+<path d="M-44 -6Q-32 -2 -16 -10C-1 -13 34 -1 45 6Q42 16 29 17C11 18 -6 5 -20 5Q-40 7 -44 -6Z" fill="#22132e"/></g>
+<g transform="translate(307 212) rotate(-4) scale(-0.8 0.86)">
+<path d="M-44 -6Q-32 -2 -16 -10C-1 -13 34 -1 45 6Q42 16 29 17C11 18 -6 5 -20 5Q-40 7 -44 -6Z" fill="#22132e"/></g>
+<g transform="translate(267 308) rotate(-7) scale(0.89 0.89)">
+<path d="M-35 -17Q-24 -14 7 -15Q30 -20 36 -14Q37 19 7 30Q-26 36 -35 -17" fill="url(#suco-de-limao-mouth)" stroke="#22132e" stroke-width="6"/>
+<path d="M-29 -13Q-8 -11 30 -14L26 -5Q-9 3 -25 -4Z" fill="#fffce9"/>
+<path d="M-16 17Q-5 5 6 10Q15 4 26 7Q11 39 -16 17Z" fill="url(#suco-de-limao-tongue)"/>
+<path d="M-4 12Q-1 9 6 10" fill="none" stroke="#ffb095" stroke-width="3"/></g></g>
+<g transform="translate(357 180) rotate(12) scale(0.85 0.85)">
+<g class="faísca">
+<g transform="translate(0 0) rotate(0) scale(1 1)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#fffce9"/></g>
+<g transform="translate(14 -12) rotate(0) scale(0.4 0.4)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#fffce9"/></g></g></g>
+<g transform="translate(202 349) rotate(12) scale(0.6 0.6)">
+<g class="faísca">
+<g transform="translate(0 0) rotate(0) scale(1 1)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#fffce9"/></g>
+<g transform="translate(14 -12) rotate(0) scale(0.4 0.4)">
+<path d="M0 -16Q1 -2 12 0 Q1 1 0 16Q-2 1 -12 0Q-2 -2 0 -16" fill="#fffce9"/></g></g></g></g></g>
+<g class="luva esquerda">
+<g transform="translate(111 259) rotate(12) scale(0.88 0.88)">
+<g transform="scale(1 1)">
+<path d="M-38 14 Q-43 5 -20 5 L28 9 Q41 12 37 20 L32 47 Q31 56 -4 54 Q-35 54 -38 46Z" fill="url(#suco-de-limao-strap)" stroke="#22132e" stroke-width="7"/>
+<path d="M18 17L34 18L28 46Q25 50 15 49Z" fill="#bcb4ce"/>
+<path d="M-34 40Q-5 47 30 43" fill="none" stroke="#746681" stroke-width="3.7"/>
+<path d="M-32 33Q-2 40 32 37" fill="none" stroke="#fffce9" stroke-width="2.6"/>
+<path d="M-33 23C-56 17 -59 -10 -53 -34C-49 -58 -28 -74 1 -74C30 -75 48 -64 50 -41C53 -24 46 -9 37 -1C35 8 33 18 22 23Q-5 32 -33 23Z" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="8.5"/>
+<path d="M-49 -9C-46 9 -25 12 -19 10Q10 10 28 -8Q44 -28 45 -49Q52 -21 33 -4Q29 13 20 18Q-7 28 -32 18Q-48 11 -49 -9Z" fill="url(#suco-de-limao-low)"/>
+<path d="M-46 -33Q-43 -57 -18 -63Q6 -72 24 -61C-8 -62 -34 -42 -46 -33" fill="abfff0"/>
+<path d="M-40 -43Q-34 -58 -12 -60Q-8 -56 -21 -52Q-35 -45 -40 -43" fill="#fffce9"/><ellipse cx="-4" cy="-61" rx="4.3" ry="2.6" fill="#fffce9"/>
+<path d="M-49 -3Q-46 -17 -35 -16M-39 13Q-39 0 -26 -1M-17 21Q-22 12 -11 9" fill="none" stroke="#243576" stroke-width="3.6"/>
+<path d="M17 12C8 4 5 -10 16 -19C22 -25 28 -25 32 -29Q43 -46 55 -30C68 -8 48 20 24 22" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="6.3"/>
+<path d="M15 1Q19 14 34 10Q51 7 55 -15Q54 9 32 17Q17 20 15 1" fill="url(#suco-de-limao-low)"/>
+<path d="M18 -10Q19 -15 26 -17" fill="none" stroke="abfff0" stroke-width="4"/>
+<path d="M-27 16Q-7 22 13 14" fill="none" stroke="affffe" stroke-width="3.5"/></g></g></g>
+<g class="luva direita">
+<g transform="translate(412 214) rotate(14) scale(1.12 1.12)">
+<g transform="scale(-1 1)">
+<path d="M-38 14 Q-43 5 -20 5 L28 9 Q41 12 37 20 L32 47 Q31 56 -4 54 Q-35 54 -38 46Z" fill="url(#suco-de-limao-strap)" stroke="#22132e" stroke-width="7"/>
+<path d="M18 17L34 18L28 46Q25 50 15 49Z" fill="#bcb4ce"/>
+<path d="M-34 40Q-5 47 30 43" fill="none" stroke="#746681" stroke-width="3.7"/>
+<path d="M-32 33Q-2 40 32 37" fill="none" stroke="#fffce9" stroke-width="2.6"/>
+<path d="M-33 23C-56 17 -59 -10 -53 -34C-49 -58 -28 -74 1 -74C30 -75 48 -64 50 -41C53 -24 46 -9 37 -1C35 8 33 18 22 23Q-5 32 -33 23Z" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="8.5"/>
+<path d="M-49 -9C-46 9 -25 12 -19 10Q10 10 28 -8Q44 -28 45 -49Q52 -21 33 -4Q29 13 20 18Q-7 28 -32 18Q-48 11 -49 -9Z" fill="url(#suco-de-limao-low)"/>
+<path d="M-46 -33Q-43 -57 -18 -63Q6 -72 24 -61C-8 -62 -34 -42 -46 -33" fill="abfff0"/>
+<path d="M-40 -43Q-34 -58 -12 -60Q-8 -56 -21 -52Q-35 -45 -40 -43" fill="#fffce9"/><ellipse cx="-4" cy="-61" rx="4.3" ry="2.6" fill="#fffce9"/>
+<path d="M-49 -3Q-46 -17 -35 -16M-39 13Q-39 0 -26 -1M-17 21Q-22 12 -11 9" fill="none" stroke="#243576" stroke-width="3.6"/>
+<path d="M17 12C8 4 5 -10 16 -19C22 -25 28 -25 32 -29Q43 -46 55 -30C68 -8 48 20 24 22" fill="url(#suco-de-limao-mit)" stroke="#22132e" stroke-width="6.3"/>
+<path d="M15 1Q19 14 34 10Q51 7 55 -15Q54 9 32 17Q17 20 15 1" fill="url(#suco-de-limao-low)"/>
+<path d="M18 -10Q19 -15 26 -17" fill="none" stroke="abfff0" stroke-width="4"/>
+<path d="M-27 16Q-7 22 13 14" fill="none" stroke="affffe" stroke-width="3.5"/></g></g></g></g></g></g>
+</svg>

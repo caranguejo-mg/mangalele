@@ -1,0 +1,720 @@
+.playing .tools {
+  width: min(100%, 1140px);
+  padding: 12px 24px;
+  min-height: 0;
+}
+.board {
+  --cw: clamp(75px, min(calc((100svh - 395px) / 4.14), 20vw), 147px);
+  --gap: clamp(9px, 1.18vw, 16px);
+  --tray: min(100%, max(600px, calc(var(--cw) * 5.5)));
+  width: min(100%, 1300px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1svh, 14px);
+  padding: 0 18px 10px;
+}
+.board:not(.seats-2) {
+  --cw: clamp(66px, min(calc((100svh - 395px) / 4.14), 7vw), 124px);
+}
+.table-line,
+.side-top,
+.hand-head,
+.decision,
+.slots,
+.opponents,
+.hand,
+.person,
+.count,
+.basket,
+.steps,
+.versus,
+.hit {
+  display: flex;
+  align-items: center;
+}
+.table-line,
+.hand-zone,
+.decision {
+  width: var(--tray);
+}
+.table-line {
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 700;
+  gap: 6px;
+  min-height: 30px;
+}
+.table-line > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.steps {
+  gap: 4px;
+  font-size: 13px;
+}
+.steps span {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #f7e8cc;
+}
+.steps .lit {
+  background: var(--gold);
+  color: var(--tinta);
+}
+.opponents {
+  width: 100%;
+  justify-content: center;
+  gap: var(--gap);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 14px 12px;
+  border-radius: 19px;
+  background: #fffdf6;
+  border: 2px solid #c49d7d;
+}
+.side.current {
+  background: #ffe4e3;
+  border-color: var(--tinta);
+}
+.side.own.current {
+  background: #e2f4ce;
+}
+.side-top {
+  gap: 13px;
+  font-size: 15px;
+  height: 28px;
+  font-weight: 700;
+}
+.person {
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.person strong {
+  max-width: 14ch;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.person small {
+  color: var(--active);
+}
+.person i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ed8494;
+}
+.own i {
+  background: var(--active);
+}
+.current .person {
+  color: var(--tinta);
+}
+.count,
+.basket {
+  gap: 4px;
+  color: var(--soft);
+}
+.basket {
+  color: #813e20;
+  min-height: 34px;
+}
+.count svg,
+.basket svg {
+  width: 17px;
+}
+.slots {
+  gap: var(--gap);
+}
+.empty,
+.hidden-jam {
+  background: #ffffff8c;
+  border: 2px dashed #c9ae8b;
+  color: #cab38e;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.empty svg {
+  width: 32cqw;
+  height: 32cqw;
+}
+.hidden-jam {
+  color: #a45c5e;
+  background: #fff2f2;
+  border-color: #db9c9f;
+  justify-items: center;
+  gap: calc(var(--cw) * 0.04);
+  overflow: hidden;
+}
+.hidden-jam svg {
+  width: 31cqw;
+  height: 33cqw;
+}
+.hidden-jam span {
+  font-size: 15cqw;
+  font-weight: 700;
+}
+.hidden-jam.prepared {
+  background: #ffb0c1 url('/xadrez.svg') repeat 0 0 / 33.33% auto;
+  border: clamp(1.5px, var(--cw) * 0.0235, 3px) solid var(--tinta);
+  color: var(--tinta);
+}
+.prepared span {
+  display: none;
+}
+.prepared svg {
+  width: 65cqw;
+  height: 65cqw;
+  padding: 10cqw;
+  border-radius: 50%;
+  border: max(1px, 2cqw) solid;
+  background: var(--white);
+}
+.decision {
+  background: var(--white);
+  border: 2px solid #d8af83;
+  border-radius: 18px;
+  padding: 9px 18px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 65px;
+}
+.decision h2 {
+  font: 400 23px/1.1 var(--round);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.decision p {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 3px;
+}
+.decision.your-turn {
+  border-color: var(--tinta);
+  background: #ffed9f;
+}
+.accent {
+  color: #a0294f;
+}
+.waiting {
+  letter-spacing: 0.2em;
+  color: var(--soft);
+}
+.hand-zone {
+  width: min(100%, max(640px, calc(var(--cw) * 7.35)));
+}
+.hand-head {
+  padding: 0 12px;
+  color: var(--tinta);
+  height: 30px;
+}
+.hand-head span {
+  color: var(--soft);
+}
+.hand-head b {
+  margin-right: auto;
+}
+.hand-head button {
+  width: 38px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.hand {
+  position: relative;
+  overflow-x: auto;
+  gap: var(--gap);
+  padding: 10px 12px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #d5ac8f transparent;
+  min-height: calc(var(--cw) * 1.38 + 22px);
+  overscroll-behavior-x: contain;
+}
+.hand > :first-child {
+  margin-left: auto;
+}
+.hand > :last-child {
+  margin-right: auto;
+}
+.versus {
+  justify-content: center;
+  gap: 22px;
+  font: 400 27px var(--round);
+  color: var(--tinta);
+  --cw: min(29vw, 128px);
+}
+.impact {
+  position: fixed;
+  z-index: 12;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: min(94vw, 440px);
+  text-align: center;
+  border-radius: 22px;
+  background: var(--white);
+  padding: 10px 14px 20px;
+  border: 3px solid var(--tinta);
+  animation: splash 2.1s both;
+}
+.impact strong {
+  font: 400 28px var(--round);
+  color: var(--tinta);
+}
+.impact p {
+  font-size: 15px;
+}
+.hit {
+  justify-content: space-around;
+}
+.hit b {
+  font: 400 25px var(--round);
+  color: var(--tinta);
+}
+.hit img {
+  width: 39%;
+}
+@keyframes splash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+}
+@media (min-width: 801px) and (max-height: 890px) {
+  .board {
+    --cw: clamp(69px, calc((100svh - 330px) / 4.14), 124px);
+    gap: 5px;
+  }
+  .side {
+    padding: 3px 13px 9px;
+    gap: 4px;
+  }
+  .decision {
+    min-height: 56px;
+    padding: 6px 16px;
+  }
+  .playing .tools {
+    padding: 7px 22px;
+  }
+  .side-top {
+    height: 26px;
+  }
+}
+@media (max-width: 1000px) {
+  .board:not(.seats-2) .rival {
+    --cw: 6vw;
+    --gap: 7px;
+    padding: 5px 8px 9px;
+  }
+  .board:not(.seats-2) .rival .person strong {
+    max-width: 8ch;
+  }
+}
+@media (max-width: 800px) {
+  .playing .tools {
+    padding: 8px 12px;
+  }
+  .board {
+    --cw: min(20.2vw, calc((100svh - 305px) / 4.14), 120px);
+    --gap: 2.3vw;
+    gap: 8px;
+    justify-content: space-evenly;
+    padding: 0 10px 8px;
+  }
+  .board,
+  .board:not(.seats-2) {
+    --cw: clamp(65px, min(20.2vw, calc((100svh - 305px) / 4.14)), 120px);
+  }
+  .side {
+    padding: 3px 10px 10px;
+    gap: 4px;
+  }
+  .side-top {
+    height: 28px;
+    font-size: 14px;
+  }
+  .opponents {
+    gap: 6px;
+  }
+  .decision {
+    padding: 9px 12px;
+    min-height: 69px;
+  }
+  .decision h2 {
+    font-size: 21px;
+  }
+  .decision p {
+    font-size: 13px;
+    line-height: 1.18;
+  }
+  .decision .btn {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .hand-zone {
+    width: calc(100% + 18px);
+  }
+  .hand-head {
+    height: 33px;
+  }
+  .hand {
+    scrollbar-width: none;
+    --gap: 12px;
+    padding-inline: 14px;
+  }
+  .table-line {
+    font-size: 13px;
+  }
+  .steps {
+    font-size: 12px;
+  }
+  .steps span {
+    padding: 5px 7px;
+  }
+  .board:not(.seats-2) .opponents {
+    align-items: center;
+    flex-direction: column;
+  }
+  .board:not(.seats-2) .rival {
+    --cw: clamp(41px, min(13.4vw, 8.5svh), 63px);
+    width: min(100%, 530px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    padding: 5px 9px;
+  }
+  .board:not(.seats-2) .rival .side-top {
+    height: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 6px;
+    min-width: 0;
+  }
+  .rival .person {
+    min-width: 0;
+    grid-column: 1/-1;
+  }
+  .board:not(.seats-2) .rival .person strong {
+    max-width: 16ch;
+  }
+  .board:not(.seats-2) .rival .basket {
+    min-height: 25px;
+  }
+  .board:not(.seats-2) .rival .mini-name {
+    font-size: 15cqw;
+  }
+  .board:not(.seats-2) .rival .mini-values span {
+    font-size: 23cqw;
+  }
+  .board:not(.seats-2) .rival .mini-values img {
+    width: 15cqw;
+  }
+  .board:not(.seats-2) .rival .hidden-jam:not(.prepared) span {
+    display: none;
+  }
+}
+@media (max-height: 740px) and (max-width: 800px) {
+  .board {
+    gap: 4px;
+    --gap: 10px;
+  }
+  .playing .tools {
+    padding-block: 5px;
+  }
+  .board:not(.seats-2) .rival {
+    --cw: clamp(37px, 6.8svh, 55px);
+  }
+  .decision {
+    min-height: 55px;
+    padding: 6px 10px;
+  }
+  .side {
+    padding-block: 2px 8px;
+  }
+  .hand-head {
+    height: 28px;
+  }
+}
+@media (max-width: 365px) {
+  .steps span {
+    padding-inline: 4px;
+  }
+  .board:not(.seats-2) .rival {
+    --cw: 12vw;
+  }
+  .board:not(.seats-2) .rival .side-top {
+    font-size: 12px;
+  }
+  .person small {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 801px) {
+  .board:not(.seats-2) .rival {
+    --cw: min(6.7vw, calc((100svh - 330px) / 4.14));
+    --gap: 10px;
+  }
+  .board:not(.seats-2) .rival .person strong {
+    max-width: 9ch;
+  }
+  .board:not(.seats-2) .rival .side-top {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .playing .tools {
+    margin: 0 auto;
+  }
+  .board {
+    padding-bottom: 5px;
+  }
+}
+@media (max-width: 800px) {
+  .seats-4 {
+    --gap: 10px;
+  }
+  .board.seats-4 .rival {
+    --cw: clamp(40px, min(13vw, calc((100svh - 540px) / 4.14)), 61px);
+  }
+  .seats-4 .decision {
+    min-height: 56px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  .board:not(.seats-2) .rival {
+    --cw: 6.25vw;
+    --gap: 7px;
+    padding: 3px 7px 8px;
+  }
+  .board:not(.seats-2) .rival .person strong {
+    max-width: 6ch;
+  }
+  .board:not(.seats-2) .rival .side-top {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  .board.seats-4 {
+    --cw: clamp(49px, min(18vw, calc((100svh - 470px) / 2.76)), 74px);
+    --gap: 9px;
+  }
+  .board.seats-4 .opponents {
+    gap: 4px;
+  }
+  .board.seats-4 .rival {
+    --cw: clamp(38px, 6.5svh, 48px);
+    padding-block: 3px;
+  }
+  .board.seats-4 .side-top {
+    height: 23px;
+  }
+  .board.seats-4 .rival .side-top {
+    height: auto;
+  }
+  .board.seats-4 .decision p {
+    line-height: 1.1;
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) and (max-height: 630px) {
+  .board.seats-4 {
+    --cw: clamp(46px, 8.5svh, 58px);
+    padding-bottom: 0;
+  }
+  .board.seats-4 .rival {
+    --cw: 37px;
+  }
+  .board .hand {
+    min-height: 0;
+    padding-block: 6px;
+  }
+  .board .hand-head {
+    height: 21px;
+  }
+  .board .hand-head button {
+    height: 24px;
+  }
+  .board .decision {
+    padding-block: 4px;
+    min-height: 50px;
+  }
+  .board .decision h2 {
+    font-size: 18px;
+  }
+  .board .decision p {
+    font-size: 12px;
+  }
+  .board .hand-zone {
+    padding-bottom: 4px;
+  }
+  .board .side {
+    padding-block: 1px 6px;
+  }
+  .board .table-line {
+    min-height: 26px;
+  }
+  .board .steps span {
+    padding-block: 3px;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 560px) {
+  .playing .tools {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .playing .tools .btn {
+    min-height: 38px;
+    width: 38px;
+  }
+  .playing .tools strong {
+    font-size: 13px;
+  }
+  .board,
+  .board:not(.seats-2) {
+    --cw: clamp(50px, 15svh, 87px);
+    --gap: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px 14px;
+    grid-template-areas: 'op op' 'action hand' 'me hand';
+    align-content: center;
+    justify-items: center;
+    padding: 0 12px 6px;
+  }
+  .board .table-line {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(53vw, 380px);
+    font-size: 12px;
+  }
+  .board .steps span {
+    padding-inline: 4px;
+  }
+  .board .side,
+  .board:not(.seats-2) .rival {
+    padding: 1px 7px 7px;
+    gap: 3px;
+  }
+  .board .opponents,
+  .board:not(.seats-2) .opponents {
+    grid-area: op;
+    flex-direction: row;
+    gap: 7px;
+  }
+  .board .opponents .rival,
+  .board:not(.seats-2) .rival {
+    --cw: clamp(34px, min(6.3vw, 14svh), 80px);
+    --gap: 7px;
+    flex-direction: column;
+    width: auto;
+  }
+  .board .opponents .rival .side-top,
+  .board:not(.seats-2) .rival .side-top,
+  .board .side-top {
+    display: flex;
+    height: 24px;
+    width: 100%;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .board:not(.seats-2) .rival .person strong {
+    max-width: 7ch;
+  }
+  .board .person small {
+    font-size: 0;
+  }
+  .board .person small:after {
+    content: '★';
+    font-size: 12px;
+  }
+  .board .count svg,
+  .board .basket svg {
+    width: 13px;
+  }
+  .board .own {
+    grid-area: me;
+  }
+  .board .decision {
+    grid-area: action;
+    padding: 5px 10px;
+    min-height: 50px;
+  }
+  .board .decision h2 {
+    font-size: 17px;
+  }
+  .board .decision p {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+  .board .decision .btn {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .board .hand-zone {
+    grid-area: hand;
+    --cw: min(12.4vw, 21svh);
+    width: 100%;
+  }
+  .board .hand {
+    gap: 11px;
+  }
+  .board > .offline {
+    grid-row: 4;
+    grid-column: 1 / -1;
+  }
+  .modal.bare {
+    width: min(65vw, 51dvh);
+    padding: 0;
+  }
+  .modal.bare .stack {
+    gap: 8px;
+  }
+  .modal.bare .btn {
+    padding: 0 8px;
+    min-height: 37px;
+    font-size: 14px;
+  }
+  .modal.bare .close {
+    top: -7px;
+    right: -25px;
+  }
+}
+
+.reveal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #ac2953;
+}
+.reveal img {
+  width: 53px;
+}
+@media (max-height: 500px) {
+  .hit img {
+    max-width: 26svh;
+  }
+  .reveal img {
+    max-width: 10svh;
+  }
+}

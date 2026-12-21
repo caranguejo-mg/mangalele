@@ -1,0 +1,80 @@
+/* Os grupos usam o mesmo sistema de coordenadas nas quatro artes (520 × 520). */
+.mgl { overflow: visible; --ritmo: 2.6s; --espera: 0s; }
+.mgl .cena { transform-origin: 260px 466px; }
+.mgl .personagem { transform-origin: 260px 452px; }
+.mgl .tronco { transform-origin: 258px 391px; }
+.mgl .corpo { transform-origin: 250px 354px; }
+.mgl .topo { transform-origin: 257px 160px; }
+.mgl .sombra { transform-origin: 260px 464px; }
+.mgl .laco, .mgl .luva, .mgl .pe, .mgl .olho, .mgl .faísca {
+  transform-box: fill-box; transform-origin: center;
+}
+.mgl .laco { transform-origin: 95% 65%; }
+.mgl .braco.direita { transform-origin: 356px 304px; }
+.mgl .braco.esquerda { transform-origin: 163px 297px; }
+.mgl .impacto { transform-origin: 429px 231px; }
+.mgl .pe.tras { transform-origin: 75% 12%; }
+.mgl .pe.frente { transform-origin: 20% 18%; }
+.mgl .tronco { animation: mgl-respiro var(--ritmo) ease-in-out var(--espera) infinite; }
+.mgl .topo { animation: mgl-balanco var(--ritmo) ease-in-out var(--espera) infinite; }
+.mgl .laco { animation: mgl-fita 1.8s ease-in-out var(--espera) infinite; }
+.mgl .olho { animation: mgl-piscar 4.8s linear var(--espera) infinite; }
+.mgl .bolhas, .mgl .gotas { animation: mgl-gotas var(--ritmo) ease-in-out var(--espera) infinite; }
+.mgl .luva.esquerda { animation: mgl-guarda var(--ritmo) ease-in-out var(--espera) infinite; }
+.mgl .luva.direita { animation: mgl-guarda var(--ritmo) ease-in-out var(--espera) infinite reverse; }
+.mgl .faísca { animation: mgl-brilho 2s ease-in-out var(--espera) infinite; }
+.mgl[data-movimento="entrar"] .personagem {animation: mgl-entrada .84s both;}
+.mgl[data-movimento="entrar"] .sombra {animation: mgl-sombra .84s both;}
+.mgl[data-movimento="entrar"] .tronco {animation:mgl-mola .84s both;}
+.mgl[data-movimento="entrar"] .topo {animation:mgl-ponta .84s both;}
+.mgl[data-movimento="entrar"] .luva {animation:mgl-erguer .84s both;}
+.mgl[data-movimento="entrar"] .detalhes {animation:mgl-estalo .84s both;}
+.mgl[data-movimento="golpe"] .personagem {animation:mgl-passo .8s both;}
+.mgl[data-movimento="golpe"] .pe.tras {animation:mgl-pivo .8s both;}
+.mgl[data-movimento="golpe"] .tronco {animation:mgl-cruzado .8s both;}
+.mgl[data-movimento="golpe"] .corpo {animation:mgl-giro .8s both;}
+.mgl[data-movimento="golpe"] .luva.direita {animation:mgl-direto .8s both;}
+.mgl[data-movimento="golpe"] .luva.esquerda {animation:mgl-recuo .8s both;}
+.mgl[data-movimento="golpe"] .braco.direita {animation:mgl-estende .8s both;}
+.mgl[data-movimento="golpe"] .impacto {animation:mgl-pow .8s both;}
+.mgl[data-movimento="golpe"] .topo {animation:mgl-ponta .8s both;}
+@keyframes mgl-respiro {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(.9deg) scaleY(1.008)}}
+@keyframes mgl-balanco {0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes mgl-fita {50%{transform:rotate(6deg) skewY(1deg)}}
+@keyframes mgl-piscar {0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.035)}}
+@keyframes mgl-gotas {50%{transform:translateY(-9px)}}
+@keyframes mgl-guarda {0%,100%{transform:translateY(1px) rotate(-3deg)}33%{transform:translateY(-9px) rotate(4deg)}75%{transform:translateY(3px)}}
+@keyframes mgl-brilho {0%,100%{transform:scale(.55);opacity:.55}45%{transform:scale(1.13) rotate(12deg);opacity:1}}
+@keyframes mgl-entrada {
+  0% {opacity:0;transform:translateY(-255px) rotate(-13deg) scale(.65);animation-timing-function:cubic-bezier(.33,0,.8,.65)}
+  15% {opacity:1}
+  41% {transform:translateY(0) rotate(2deg) scale(.97,1.03)}
+  51% {transform:translateY(0) scale(1.06,.90)}
+  71% {transform:translateY(-19px) scale(.98,1.04)}
+  86% {transform:scale(1.02,.99)}
+  100% {transform:none}
+}
+@keyframes mgl-sombra {0%,14%{opacity:0;transform:scale(.4)}53%{transform:scale(1.12);opacity:1}73%{transform:scale(.91)}}
+@keyframes mgl-mola {0%{transform:translateY(-13px)}40%{transform:translateY(0)}53%{transform:translateY(19px) rotate(2deg)}76%{transform:translateY(-7px)}}
+@keyframes mgl-erguer {0%,27%{transform:translateY(-26px) rotate(-13deg)}54%{transform:translateY(20px)}79%{transform:translateY(-9px) rotate(6deg)}}
+@keyframes mgl-ponta {0%{transform:none}30%{transform:rotate(-9deg)}56%{transform:rotate(12deg)}73%{transform:rotate(-4deg)}}
+@keyframes mgl-estalo {0%,44%{opacity:0;transform:translateY(40px)}62%{opacity:1;transform:translateY(-18px)}}
+@keyframes mgl-passo {0%,100%{transform:none}24%{transform:translate(-16px,1px) rotate(-2deg)}42%,50%{transform:translate(13px,-9px) rotate(1deg)}73%{transform:translate(3px,0)}}
+@keyframes mgl-cruzado {0%,100%{transform:none}28%{transform:rotate(-8deg) translateY(15px)}42%,52%{transform:rotate(5deg) translateY(6px)}80%{transform:rotate(-2deg)}}
+@keyframes mgl-pivo {25%{transform:rotate(-5deg)}45%,55%{transform:translate(12px,-9px) rotate(18deg)}}
+@keyframes mgl-giro {30%{transform:translateX(-5px) rotate(-1deg)}44%,51%{transform:translateX(-20px) rotate(-5deg)}}
+@keyframes mgl-direto {
+  0%,100%{transform:none}
+  25%,30%{transform:translate(-25px,14px) rotate(-28deg) scale(.9); animation-timing-function:cubic-bezier(.15,.7,.33,1)}
+  43%,49%{transform:translate(45px,-15px) rotate(51deg) scale(1.38)}
+  65%{transform:translate(-10px,6px) rotate(-12deg) scale(1)}
+  81%{transform:translateY(-9px) rotate(8deg)}
+}
+@keyframes mgl-recuo {28%{transform:translate(6px,-15px) rotate(30deg)}45%,54%{transform:translate(16px,19px) rotate(-22deg) scale(.9)}}
+@keyframes mgl-estende {29%{transform:scaleX(.76)}42%,49%{transform:translate(-5px,-13px) scale(1.5,.72) rotate(-16deg)}}
+@keyframes mgl-pow {0%,35%{transform:scale(.4);opacity:0}41%,48%{transform:translate(37px,7px) scale(1.75) rotate(4deg);opacity:1}64%,100%{opacity:0;transform:translate(52px,0) scale(2) rotate(9deg)}}
+.mgl[data-movimento] .olho {animation:none}
+.mgl[data-pausa] * {animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce) {
+  .mgl:not([data-movimento]) * {animation:none}
+}

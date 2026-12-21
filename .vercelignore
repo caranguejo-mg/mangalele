@@ -1,0 +1,13 @@
+artes/
+simulacao/
+resultados/
+output/
+*.docx
+*.log
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+__pycache__/

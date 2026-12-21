@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Abacaxi">
+  <title>Abacaxi</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #vivo:target ~ .personagem { --ciclo: 3.4s; --vezes: infinite }
+      #entrar:target ~ .personagem { --ciclo: 1.6s }
+      #golpe:target ~ .personagem { --ciclo: 2.2s }
+      :target ~ .personagem .mover {
+        animation: soquinho-esquerda var(--ciclo) ease-in-out var(--vezes, 1);
+      }
+      :target ~ .personagem .direita .mover { animation-name: soquinho-direita }
+    }
+    @keyframes soquinho-esquerda {
+      0%, 27%, 37%, 84%, 100% { transform: none }
+      10%, 22%, 32%, 42%, 74% { transform: var(--alvo) }
+    }
+    @keyframes soquinho-direita {
+      0%, 53%, 63%, 84%, 100% { transform: none }
+      10%, 48%, 58%, 68%, 74% { transform: var(--alvo) }
+    }
+  </style>
+  <g transform="translate(31.1 6.5) scale(1.09)">
+    <g id="vivo"/><g id="entrar"/><g id="golpe"/>
+    <g class="personagem" color="#5c2414" fill="none" stroke="currentColor" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="topo" fill="#73bd35">
+        <path d="M149 153 Q132 135 101 127 C109 109 129 102 151 106 Q142 86 129 66 C142 57 172 57 189 76 C192 57 206 40 215 36 C228 40 240 58 242 76 C258 58 286 56 301 65 Q287 83 278 105 C297 100 319 107 327 122 Q296 132 276 154Z"/>
+        <path d="M142 105 Q165 104 179 124 M252 124 Q263 108 282 104" fill="none" stroke-width="6"/>
+      </g>
+      <path class="corpo" d="M200 136 C107 140 54 232 65 322 C71 369 103 388 154 388 H275 C330 388 358 351 356 294 C354 191 294 129 200 136Z" fill="#ffda34"/>
+      <g fill="#ef8508" stroke="none">
+        <path d="M196 163 q-2 -8 5 -3 q14 12 28 0 q8 -6 5 3 c-6 18 -32 18 -38 0Z"/>
+        <path d="M156 187 q-2 -8 5 -3 q14 12 28 0 q8 -6 5 3 c-6 18 -32 18 -38 0Z"/>
+        <path d="M234 187 q-2 -8 5 -3 q14 12 28 0 q8 -6 5 3 c-6 18 -32 18 -38 0Z"/>
+      </g>
+      <g class="rosto" stroke="none" fill="currentColor">
+        <ellipse cx="140" cy="257" rx="20" ry="17" fill="#ff8e91"/>
+        <ellipse cx="290" cy="257" rx="20" ry="17" fill="#ff8e91"/>
+        <ellipse class="olho" cx="176" cy="239" rx="9.1" ry="9.5"/>
+        <ellipse class="olho" cx="254" cy="239" rx="9.1" ry="9.5"/>
+        <path d="M201 248 c1 17 27 17 28 0" fill="none" stroke="currentColor" stroke-width="7"/>
+      </g>
+      <g class="braco esquerda" transform="translate(140 312) scale(1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-21deg) scaleX(2.117)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(44px,-34px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <g class="braco direita" transform="translate(287 312) scale(-1 1)">
+        <g class="mover" style="transform-origin:-45px 5px;--alvo:rotate(-22deg) scaleX(2.055)">
+          <path d="M-45 5 Q-38 -7 -12 -7 L-10 14 C-20 28 -51 34 -45 5Z" fill="#fff1bb" stroke="none"/>
+          <path d="M-45 5 Q-37 -7 -13 -7" fill="none" stroke-width="6"/>
+        </g>
+        <g class="luva mover" style="--alvo:translate(41px,-34px) rotate(-18deg)">
+          <path d="M-25 -8 C-19 -20 -5 -28 7 -24 C22 -22 30 -7 26 6 C23 17 12 25 3 22 C-7 29 -16 27 -21 18 C-26 10 -29 0 -25 -8Z" fill="#ff5354" stroke-width="6.7"/>
+        </g>
+      </g>
+      <ellipse class="pe" cx="167" cy="372" rx="24" ry="29" transform="rotate(-33 167 372)" fill="#ffdb44" stroke-width="7.5"/>
+      <ellipse class="pe" cx="259" cy="372" rx="24" ry="29" transform="rotate(33 259 372)" fill="#ffdb44" stroke-width="7.5"/>
+    </g>
+  </g>
+</svg>

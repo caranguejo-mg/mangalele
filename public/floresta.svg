@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 328" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1">
+      <stop stop-color="#0099b9"/><stop offset=".29" stop-color="#0edbc0"/>
+      <stop offset=".62" stop-color="#bbef65"/><stop offset="1" stop-color="#119451"/>
+    </linearGradient>
+    <radialGradient id="sol">
+      <stop stop-color="#fffdd1"/><stop offset=".36" stop-color="#ffff90"/><stop offset="1" stop-color="#fff462" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chao" x2="0" y2="1">
+      <stop stop-color="#fff68f"/><stop offset="1" stop-color="#c57224"/>
+    </linearGradient>
+    <linearGradient id="verde" x2=".3" y2="1">
+      <stop stop-color="#b7f932"/><stop offset=".44" stop-color="#26bb42"/><stop offset="1" stop-color="#006143"/>
+    </linearGradient>
+    <linearGradient id="azul" x2=".25" y2="1">
+      <stop stop-color="#00a987"/><stop offset=".48" stop-color="#007269"/><stop offset="1" stop-color="#063649"/>
+    </linearGradient>
+    <pattern id="reticula" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M2 2h.01M6 6h.01" stroke="#02526b" stroke-width="2.5" stroke-linecap="round"/>
+    </pattern>
+    <g id="raios" fill="#fffee2">
+      <path d="M0 0 278 -27V-10Z M0 0 278 7V53Z M0 0 278 73V80Z M0 0 278 124V158Z M0 0 278 175V188Z M0 0 278 265V323Z M0 0 177 248L171 257Z M0 0 115 277H77Z M0 0 70 277H56Z"/>
+    </g>
+    <path id="estrela" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+    <g id="palma">
+      <path d="M-17 66C-2 4 73-23 153 0Q116 8 95 34L105 14Q84 22 69 52L73 27Q55 43 48 73L47 45Q30 64 23 103L18 78Q3 103-3 130Z"/>
+      <path d="M-6 69Q36-2 135 1Q41 6-6 86" fill="#fffdb7" opacity=".19"/>
+    </g>
+    <g id="folha">
+      <path d="M0 0C-27-28-39-56-19-107Q-5-98 4-80L-4-73 8-75Q24-48 17-39L8-34 18-33Q17-14 0 0"/>
+      <path d="M0 0Q3-66-19-107Q10-81 11-42L17-39L8-34L18-33Q17-14 0 0" fill="#003e49" opacity=".39"/>
+      <path d="M-16-94Q7-42-3-5Q-1-54-16-94" fill="#fffd89" opacity=".5"/>
+    </g>
+    <g id="arbusto">
+      <g fill="url(#verde)">
+        <use href="#folha" transform="translate(21 12) rotate(23)"/>
+        <use href="#folha" transform="translate(13 11) rotate(52) scale(.94)"/>
+        <use href="#folha" transform="translate(12 13) rotate(85) scale(.87)"/>
+      </g>
+      <g fill="url(#azul)">
+        <use href="#folha" transform="translate(-9 19) rotate(15) scale(1.38)"/>
+        <use href="#folha" transform="translate(0 18) rotate(41) scale(1.04)"/>
+        <use href="#folha" transform="translate(-5 13) rotate(69) scale(.92)"/>
+        <use href="#folha" transform="translate(2 2) rotate(94) scale(1.33)"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#ceu)" d="M0 0H380V328H0Z"/>
+  <ellipse fill="url(#sol)" cx="185" cy="166" rx="215" ry="187"/>
+  <g transform="translate(186 166) rotate(-12)" opacity=".24">
+    <use href="#raios"/><use href="#raios" transform="rotate(90)"/>
+    <use href="#raios" transform="rotate(180)"/><use href="#raios" transform="rotate(270)"/>
+  </g>
+  <path fill="url(#reticula)" opacity=".21" d="M0 0H380V248Q189-108 0 219Z"/>
+  <g fill="#0aaf80" opacity=".69">
+    <path d="M0 200Q42 166 68 221L95 198L137 242L301 214Q326 190 352 211L380 178V327H0"/>
+    <use href="#palma" transform="translate(0 8) rotate(5) scale(.94)"/>
+    <use href="#palma" transform="translate(369 19) scale(-1 .88) rotate(-7)"/>
+  </g>
+  <g fill="url(#azul)">
+    <use href="#palma" transform="translate(-8 11) rotate(-8)"/>
+    <use href="#palma" transform="translate(-17 70) rotate(23) scale(.67)"/>
+    <use href="#palma" transform="translate(394 4) scale(-.93 .89) rotate(3)"/>
+    <use href="#palma" transform="translate(387 64) scale(-.45 .66) rotate(19)"/>
+  </g>
+  <path d="M0 285Q174 236 380 280V330H0" fill="url(#chao)"/>
+  <path d="M9 285L179 262L94 278L154 276L60 296ZM250 261L355 279H300L350 291L209 281Z" fill="#fffeb6" opacity=".5"/>
+  <use href="#arbusto" transform="translate(2 259) scale(.93 .93)"/>
+  <use href="#arbusto" transform="translate(380 259) scale(-.87 1.17)"/>
+  <path fill="#ffe592" d="M93 299l31-4 29 3-32 2ZM196 303l29-6 41 3-17 4ZM252 289l25-3 20 3Z"/>
+  <use href="#arbusto" transform="translate(-8 315) rotate(10) scale(.85 .7)"/>
+  <use href="#arbusto" transform="translate(399 315) scale(-1 .74) rotate(5)"/>
+  <g fill="#fffde2">
+    <path d="M0 103L75 145L0 115ZM380 104L318 142L380 111ZM380 214L338 205L380 222ZM0 202L35 194L0 210Z"/>
+    <use href="#estrela" transform="translate(57 65) scale(.9)"/>
+    <use href="#estrela" transform="translate(35 139) scale(.46)"/>
+    <use href="#estrela" transform="translate(115 40) scale(.48)"/>
+    <use href="#estrela" transform="translate(331 70) scale(.8)"/>
+    <use href="#estrela" transform="translate(362 148) scale(.65)"/>
+    <use href="#estrela" transform="translate(50 259)"/>
+    <use href="#estrela" transform="translate(352 247) scale(.58)"/>
+    <circle cx="46" cy="81" r="1.7"/><circle cx="80" cy="56" r="2"/>
+    <circle cx="23" cy="129" r="2.2"/><circle cx="343" cy="53" r="1.9"/>
+    <circle cx="325" cy="249" r="2.2"/><circle cx="280" cy="49" r="2.4"/>
+  </g>
+  <g fill="#edff46">
+    <path d="M19 95Q12 80 28 75Q28 89 19 95M355 103Q351 78 367 80Q367 98 355 103M358 229Q365 210 379 221Q377 229 358 229M38 224Q14 231 9 211Q34 210 38 224M306 268Q302 248 318 240Q319 258 306 268"/>
+  </g>
+</svg>
